@@ -6,9 +6,11 @@ Usage:
     Each json is the get_values result (or just its "values" list) for
     'Apply yourself'!A:F and 'Applied for me'!A:E.
     Prints JSON: {"apply_rows": [...], "applied_rows": [...], "self_applied": n}
-    - apply_rows: new rows for 'Apply yourself' (A=false, Company, Role,
-      Location, Posted, Link), keyed by Link, never touching existing rows.
-    - applied_rows: new rows for 'Applied for me' (Date, Company, Role, Link, Source).
+    - apply_rows: new rows for 'Apply yourself'!A:H (Company, Role, Rating,
+      Location, Posted, Date added, Link, Applied=false), keyed by Link (G),
+      never touching existing rows. Dates are =DATE() formulas; the columns
+      are formatted mm-dd-yyyy.
+    - applied_rows: new rows for 'Applied for me'!A:E (Date, Company, Role, Link, Source).
     - Rows ticked TRUE in 'Apply yourself' are added to data/applied.csv
       (source "self (sheet)") so the finder never resurfaces them.
 """
@@ -17,6 +19,32 @@ import csv, json, sys, datetime, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLY = os.path.join(ROOT, "data", "apply_yourself.csv")
 APPLIED = os.path.join(ROOT, "data", "applied.csv")
+
+
+def date_formula(iso):
+    """'2026-11-24...' -> '=DATE(2026,11,24)' (blank if unparseable)."""
+    try:
+        y, m, d = (int(x) for x in (iso or "")[:10].split("-"))
+        return f"=DATE({y},{m},{d})"
+    except ValueError:
+        return ""
+
+
+def rating(priority):
+    """Map finder priority (about -25..75) onto a fixed 1-10 scale."""
+    try:
+        p = float(priority)
+    except (TypeError, ValueError):
+        return ""
+    return max(1, min(10, round((p + 25) / 100 * 9) + 1))
+
+
+def today_et():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        return datetime.date.today().isoformat()
 
 
 def load_values(path):
@@ -29,7 +57,8 @@ def load_values(path):
 def plan(apply_json, applied_json):
     sheet_apply = load_values(apply_json)
     sheet_applied = load_values(applied_json)
-    links_apply = {(r[5] if len(r) > 5 else "").strip() for r in sheet_apply}
+    LINK, CHECK = 6, 7  # G = Link, H = Applied
+    links_apply = {(r[LINK] if len(r) > LINK else "").strip() for r in sheet_apply}
 
     applied = list(csv.DictReader(open(APPLIED)))
     fields = list(applied[0].keys()) if applied else ["company", "title", "job_id", "url", "date", "source"]
@@ -37,11 +66,11 @@ def plan(apply_json, applied_json):
     known_pairs = {(a["company"].strip().lower(), a["title"].strip().lower()) for a in applied}
 
     # 1) ticked boxes -> applied.csv
-    today = datetime.date.today().isoformat()
+    today = today_et()
     added = 0
     for r in sheet_apply:
-        if len(r) > 5 and str(r[0]).upper() == "TRUE":
-            url = r[5].strip()
+        if len(r) > CHECK and str(r[CHECK]).upper() == "TRUE":
+            url = r[LINK].strip()
             if url not in known_urls and (r[1].lower(), r[2].lower()) not in known_pairs:
                 applied.append({"company": r[1], "title": r[2], "job_id": "", "url": url,
                                 "date": today, "source": "self (sheet)"})
@@ -55,7 +84,8 @@ def plan(apply_json, applied_json):
     for r in csv.DictReader(open(APPLY)):
         url = r["url"].strip()
         if url and url not in links_apply and url not in known_urls:
-            apply_rows.append([False, r["company"], r["title"], r["location"], r["posted"][:10], url])
+            apply_rows.append([r["company"], r["title"], rating(r.get("priority")), r["location"],
+                               date_formula(r["posted"]), date_formula(today), url, False])
             links_apply.add(url)
 
     # 3) new applications (excluding ones he ticked himself, already visible on tab 1)
@@ -66,7 +96,7 @@ def plan(apply_json, applied_json):
             continue
         k = (a["company"].lower(), a["title"].lower())
         if k not in have:
-            applied_rows.append([a["date"], a["company"], a["title"], a.get("url", ""), a.get("source", "")])
+            applied_rows.append([date_formula(a["date"]), a["company"], a["title"], a.get("url", ""), a.get("source", "")])
             have.add(k)
     return {"apply_rows": apply_rows, "applied_rows": applied_rows, "self_applied": added}
 
