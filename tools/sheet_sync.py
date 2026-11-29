@@ -2,6 +2,11 @@
 Arjun ticked as applied.
 
 Usage:
+  python3 tools/sheet_sync.py status <apply_tab.json> <applied_tab.json>
+    Prints {"applied_status": rows for 'Applied for me'!F2:G (Status, Status date),
+            "apply_status": rows for 'Apply yourself'!I2:I (Status, only for ticked rows)}.
+    Run it after appending (re-read both tabs first) and write both with update_values.
+
   python3 tools/sheet_sync.py plan <apply_tab.json> <applied_tab.json>
     Each json is the get_values result (or just its "values" list) for
     'Apply yourself'!A:F and 'Applied for me'!A:E.
@@ -101,7 +106,76 @@ def plan(apply_json, applied_json):
     return {"apply_rows": apply_rows, "applied_rows": applied_rows, "self_applied": added}
 
 
+LABEL = {"offer": "Offer", "interview": "Interview", "assessment": "Assessment",
+         "recruiter": "Recruiter reached out", "rejected": "Rejected", "filled": "Position filled"}
+RANK = {"blocked": 99, "offer": 6, "interview": 5, "assessment": 4, "recruiter": 3, "rejected": 2, "filled": 1}
+NO_REPLY = "Applied - no reply yet"
+
+
+def _put(res, a, label, o):
+    k = (a["company"].strip().lower(), a["title"].strip().lower())
+    if k not in res or RANK.get(o["outcome"], 0) > RANK.get(res[k][2], 0):
+        res[k] = (label, o["date"], o["outcome"])
+
+
+def statuses(applied):
+    """{(company_lower, title_lower): (label, iso_date)} from data/outcomes.csv (filled from Gmail).
+    An email counts for an application only when it clearly points at it: the company matches
+    and, if Arjun applied to several roles there, its role matches one of them better than the rest."""
+    sys.path.insert(0, ROOT)
+    import finder
+    path = os.path.join(ROOT, "data", "outcomes.csv")
+    outs = list(csv.DictReader(open(path))) if os.path.exists(path) else []
+    norm = lambda x: "".join(ch for ch in (x or "").lower() if ch.isalnum())
+    res = {}
+    blocked = [a for a in applied if a.get("source", "").startswith("blocked")]
+    applied = [a for a in applied if not a.get("source", "").startswith("blocked")]
+    for a in blocked:
+        res[(a["company"].strip().lower(), a["title"].strip().lower())] = ("Not submitted (blocked)", "", "blocked")
+    for o in outs:
+        oc = norm(o["company"])
+        cands = [a for a in applied if norm(a["company"]) and oc and (norm(a["company"]) in oc or oc in norm(a["company"]))]
+        if not cands:
+            continue
+        exact = [a for a in cands if norm(a["company"]) == oc]
+        cands = exact or cands
+        if len(cands) > 1:
+            ow = set(finder._title_key(o["role"]).split())
+            scored = sorted(((len(ow & set(finder._title_key(a["title"]).split())), i) for i, a in enumerate(cands)), reverse=True)
+            top = [cands[i] for sc, i in scored if sc == scored[0][0]]
+            if scored[0][0] == 0 or len(top) > 1:
+                # Unclear which role it's about. Good news is still shown on each possible role
+                # (flagged); a rejection is left off rather than risk marking the wrong role.
+                if o["outcome"] in ("offer", "interview", "assessment", "recruiter") and scored[0][0] > 0:
+                    for a in top:
+                        _put(res, a, LABEL[o["outcome"]] + " (role not named)", o)
+                continue
+            cands = [cands[scored[0][1]]]
+        _put(res, cands[0], LABEL.get(o["outcome"], o["outcome"].title()), o)
+    return {k: (v[0], v[1]) for k, v in res.items()}
+
+
+def status_columns(apply_json, applied_json):
+    """Full replacement values for the computed Status columns (never the checkboxes):
+    'Applied for me'!F2:G and 'Apply yourself'!I2:I, in the sheet's current row order."""
+    applied = list(csv.DictReader(open(APPLIED)))
+    st = statuses(applied)
+    tab2 = []
+    for r in load_values(applied_json):
+        k = ((r[1] if len(r) > 1 else "").strip().lower(), (r[2] if len(r) > 2 else "").strip().lower())
+        lab, d = st.get(k, (NO_REPLY, ""))
+        tab2.append([lab, date_formula(d) if d else ""])
+    tab1 = []
+    for r in load_values(apply_json):
+        ticked = len(r) > 7 and str(r[7]).upper() == "TRUE"
+        k = ((r[0] if r else "").strip().lower(), (r[1] if len(r) > 1 else "").strip().lower())
+        tab1.append([st.get(k, (NO_REPLY,))[0] if ticked else ""])
+    return {"applied_status": tab2, "apply_status": tab1}
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 4 and sys.argv[1] == "status":
+        print(json.dumps(status_columns(sys.argv[2], sys.argv[3]))); sys.exit(0)
     if len(sys.argv) != 4 or sys.argv[1] != "plan":
         print(__doc__); sys.exit(1)
     print(json.dumps(plan(sys.argv[2], sys.argv[3])))
