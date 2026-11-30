@@ -123,31 +123,58 @@ def postings(company, url):
         return []
 
 
+ROLE_NOUN = re.compile(r"\b(analysts?|associates?|interns?|internships?|fellows?|fellowship|representative|coordinator|analyst program|summer program)\b", re.I)
+NOT_A_TITLE = re.compile(r"http|@|\bjobs\b|coverage|appearance|criteria|insight|policy|overview|\d+\+?\s*years|years of|experience|required|preferred|"
+                         r"certification|talent acquisition|toggle|menu|navigate|submit|copyright|disclosure|fraud|"
+                         r"we |our |you |your |\?|\bthe firm\b|\bview\b|learn more|read more|click", re.I)
+TOO_SENIOR = re.compile(r"\b(senior|sr\.?|vp|vice president|director|principal|managing|head of|lead|partner|"
+                        r"second|third|2nd|3rd|manager)\b", re.I)
+ATS_HOSTS = ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "bamboohr.com", "myworkdayjobs.com",
+             "icims.com", "rippling.com", "paylocity.com", "adp.com", "jobvite.com", "smartrecruiters.com", "breezy.hr")
+
+
+def looks_like_title(text):
+    t = text.strip(" -|•·")
+    words = t.split()
+    if not (2 <= len(words) <= 12) or len(t) > 90:
+        return False
+    if t.endswith(".") or NOT_A_TITLE.search(t) or TOO_SENIOR.search(t):
+        return False
+    if re.fullmatch(r"[A-Z][a-z]+ [A-Z][a-z]+,? [A-Z ,]{6,}", t):  # "Jane Doe ASSOCIATE" on a team page
+        return False
+    return bool(ROLE_NOUN.search(t))
+
+
 def _postings(company, url):
+    if "linkedin.com" in url:
+        return []
     final, page = fetch(url)
     if not page:
         return []
+    host = urllib.parse.urlparse(final).netloc.replace("www.", "")
     cfg = finder.load_config()
     found = []
-    blocks = [(t, h) for h, t in links(page, final)]
-    for m in re.finditer(r"<(h[1-5]|li|strong|p)\b[^>]*>(.*?)</\1>", page, re.I | re.S):
+    blocks = []
+    for h, t in links(page, final):
+        hh = urllib.parse.urlparse(h).netloc.replace("www.", "")
+        if hh == host or hh.endswith("." + host) or any(a in hh for a in ATS_HOSTS):
+            blocks.append((t, h))
+    for m in re.finditer(r"<(h[1-5]|li|strong)\b[^>]*>(.*?)</\1>", page, re.I | re.S):
         blocks.append((re.sub(r"\s+", " ", finder.html_to_text(m.group(2))).strip(), final))
     for text, href in blocks:
-        if not text or len(text) > 120 or not ROLE_WORDS.search(text):
+        if not text or not looks_like_title(text):
             continue
-        job = {"title": text, "location": "", "remote": 0, "posted": "", "description": ""}
         t = text.lower()
-        if not finder._has_any(t, cfg.get("title_include", [])):
-            continue
         if any(finder._has_any(t, [x]) for x in cfg.get("title_exclude", [])):
             continue
-        if re.search(r"\b(apply|learn more|view|click|read more|our team|meet)\b", t) and len(t) < 25:
-            continue
+        job = {"title": text, "location": "", "remote": 0, "posted": "", "description": ""}
         found.append({"company": company, "title": text, "location": "", "url": href, "page": final,
                       "priority": finder.priority_score(job, cfg)})
     uniq = {}
     for f in found:
-        uniq.setdefault(f["title"].lower(), f)
+        k = re.sub(r"[^a-z0-9]", "", f["title"].lower())
+        if k not in uniq or uniq[k]["url"] == uniq[k]["page"]:
+            uniq[k] = f
     return list(uniq.values())
 
 
