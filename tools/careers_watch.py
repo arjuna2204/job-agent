@@ -123,10 +123,10 @@ def postings(company, url):
         return []
 
 
-ROLE_NOUN = re.compile(r"\b(analysts?|associates?|interns?|internships?|fellows?|fellowship|representative|coordinator|analyst program|summer program)\b", re.I)
+ROLE_NOUN = re.compile(r"\b(analyst|associate|intern|internship|fellow|fellowship|representative|coordinator)\b", re.I)
 NOT_A_TITLE = re.compile(r"http|@|\bjobs\b|coverage|appearance|criteria|insight|policy|overview|\d+\+?\s*years|years of|experience|required|preferred|"
                          r"certification|talent acquisition|toggle|menu|navigate|submit|copyright|disclosure|fraud|"
-                         r"we |our |you |your |\?|\bthe firm\b|\bview\b|learn more|read more|click", re.I)
+                         r"we |our |you |your |\?|\bthe firm\b|\bview\b|learn more|read more|click|careers?\b|section|available|more on|phd|& associates|market review|outlook", re.I)
 TOO_SENIOR = re.compile(r"\b(senior|sr\.?|vp|vice president|director|principal|managing|head of|lead|partner|"
                         r"second|third|2nd|3rd|manager)\b", re.I)
 ATS_HOSTS = ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "bamboohr.com", "myworkdayjobs.com",
@@ -134,7 +134,7 @@ ATS_HOSTS = ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "bamboo
 
 
 def looks_like_title(text):
-    t = text.strip(" -|•·")
+    t = re.sub(r"\s+", " ", text).strip(" -|•·")
     words = t.split()
     if not (2 <= len(words) <= 12) or len(t) > 90:
         return False
