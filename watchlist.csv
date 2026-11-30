@@ -305,7 +305,7 @@ Madison Realty Capital,,,small-finance,not_found,2026-11-23
 Ready Capital,ashby,ready,small-finance,ok,2026-11-23
 Ladder Capital,ashby,ladder,small-finance,ok,2026-11-23
 Arbor Realty,ashby,arbor,small-finance,ok,2026-11-23
-Greystone,,,small-finance,not_found,2026-11-23
+Greystone,workday,greyco|wd108|GTI,small-finance,ok,2026-11-23
 LoanCore,greenhouse,loancore,small-finance,ok,2026-11-23
 Mavik Capital,,,small-finance,not_found,2026-11-23
 Ducera Partners,greenhouse,ducerapartners,small-finance,ok,2026-11-23
@@ -314,12 +314,12 @@ Solomon Partners,,,small-finance,not_found,2026-11-23
 Cain Brothers,,,small-finance,not_found,2026-11-23
 Lincoln International,greenhouse,lincolninternational,small-finance,ok,2026-11-23
 William Blair,greenhouse,williamblair,small-finance,ok,2026-11-23
-Harris Williams,,,small-finance,not_found,2026-11-23
+Harris Williams,workday,pnc|wd5|HarrisWilliams,small-finance,ok,2026-11-23
 Raine,lever,raine,small-finance,ok,2026-11-23
-Moelis,,,small-finance,not_found,2026-11-23
+Moelis,workday,moelis|wd1|Experienced-Hires,small-finance,ok,2026-11-23
 PJT Partners,workday,pjtpartners|wd1|Careers,small-finance,ok,2026-11-23
 Perella Weinberg,,,small-finance,not_found,2026-11-23
-Guggenheim Partners,,,small-finance,not_found,2026-11-23
+Guggenheim Partners,workday,guggenheiminvestment|wd5|External,small-finance,ok,2026-11-23
 Tiger Global,ashby,tiger,small-finance,ok,2026-11-23
 Coatue,,,small-finance,not_found,2026-11-23
 Arrowmark,,,small-finance,not_found,2026-11-23
@@ -332,7 +332,7 @@ Marathon Asset Management,,,small-finance,not_found,2026-11-23
 Brigade Capital,,,small-finance,not_found,2026-11-23
 Eagle Point Credit,ashby,eagle,small-finance,ok,2026-11-23
 Hunt Companies,,,small-finance,not_found,2026-11-23
-Walker & Dunlop,,,small-finance,not_found,2026-11-23
+Walker & Dunlop,workday,walkerdunlop|wd1|WD,small-finance,ok,2026-11-23
 Prudential Private Capital,,,small-finance,not_found,2026-11-23
 Cantor Fitzgerald,,,small-finance,not_found,2026-11-23
 Clearwater Analytics,greenhouse,clearwater,small-finance,ok,2026-11-23
@@ -351,7 +351,7 @@ Tegus,,,small-finance,not_found,2026-11-23
 Visible Alpha,,,small-finance,not_found,2026-11-23
 Bluesky Capital,,,small-finance,not_found,2026-11-23
 Stonepeak,,,small-finance,not_found,2026-11-23
-Hamilton Lane,,,small-finance,not_found,2026-11-23
+Hamilton Lane,workday,hamiltonlane|wd108|search,small-finance,ok,2026-11-23
 StepStone Group,greenhouse,stepstone,small-finance,ok,2026-11-23
 Lazard,,,small-finance,not_found,2026-11-23
 Pantheon,greenhouse,pantheonpublic,instinct,ok,2026-11-24
@@ -388,10 +388,10 @@ Varagon Capital,,,list-credit,not_found,2026-11-27
 Twin Brook Capital,,,list-credit,not_found,2026-11-27
 Audax Group,greenhouse,audaxgroup,list-credit,ok,2026-11-27
 MidCap Financial,,,list-credit,not_found,2026-11-27
-Crestline Investors,,,list-credit,not_found,2026-11-27
+Crestline Investors,bamboohr,crestline,list-credit,ok,2026-11-27
 Hayfin,,,list-credit,not_found,2026-11-27
 KKR,greenhouse,stage,list-credit,ok,2026-11-27
-TPG,,,list-credit,not_found,2026-11-27
+TPG,greenhouse,tpgcareers,list-credit,ok,2026-11-27
 Vista Credit Partners,,,list-credit,not_found,2026-11-27
 Comvest Partners,,,list-credit,not_found,2026-11-27
 Kayne Anderson,,,list-credit,not_found,2026-11-27
@@ -410,7 +410,7 @@ Medalist Partners,,,list-credit,not_found,2026-11-27
 Victory Park Capital,,,list-credit,not_found,2026-11-27
 Encina,,,list-credit,not_found,2026-11-27
 Fasanara,,,list-credit,not_found,2026-11-27
-AllianceBernstein,,,list-am,not_found,2026-11-27
+AllianceBernstein,workday,abglobal|wd1|alliancebernsteincareers,list-am,ok,2026-11-27
 Lord Abbett,,,list-am,not_found,2026-11-27
 PGIM,,,list-am,not_found,2026-11-27
 Nuveen,,,list-am,not_found,2026-11-27
@@ -427,7 +427,7 @@ Guggenheim,workday,guggenheim|wd1|Guggenheim_Careers,list-am,ok,2026-11-27
 Centerview,,,list-am,not_found,2026-11-27
 Greenhill,,,list-am,not_found,2026-11-27
 Raymond James,workday,raymondjames|wd1|RaymondJamesCareers,list-am,ok,2026-11-27
-Piper Sandler,,,list-am,not_found,2026-11-27
+Piper Sandler,workday,pipersandler|wd501|Piper_Sandler_Careers,list-am,ok,2026-11-27
 AQR,greenhouse,aqr,list-am,ok,2026-11-27
 Two Sigma,,,list-am,not_found,2026-11-27
 Point72,greenhouse,point72,list-am,ok,2026-11-27
@@ -1414,12 +1414,12 @@ Moelis & Company,,,small-ma-boutique,not_found,2026-11-29
 Allen & Company,,,small-ma-boutique,not_found,2026-11-29
 Union Square Advisors,,,small-ma-boutique,not_found,2026-11-29
 GCA Advisors,,,small-ma-boutique,not_found,2026-11-29
-Houlihan Capital,,,small-ma-boutique,not_found,2026-11-29
+Houlihan Capital,bamboohr,houlihancapital,small-ma-boutique,ok,2026-11-29
 Duff & Phelps,,,small-ma-boutique,not_found,2026-11-29
 Alvarez & Marsal,,,small-ma-boutique,not_found,2026-11-29
 FTI Consulting,,,small-ma-boutique,not_found,2026-11-29
 Berkeley Research Group,,,small-ma-boutique,not_found,2026-11-29
-Ankura,,,small-ma-boutique,not_found,2026-11-29
+Ankura,workday,ankura|wd5|Ankura,small-ma-boutique,ok,2026-11-29
 Evolution Advisors,,,small-ma-boutique,not_found,2026-11-29
 Hyde Park Capital,,,small-ma-boutique,not_found,2026-11-29
 Lincoln Partners,,,small-ma-boutique,not_found,2026-11-29
@@ -1507,7 +1507,7 @@ Clearview Capital,,,lmm-pe,not_found,2026-11-29
 Rotunda Capital,,,lmm-pe,not_found,2026-11-29
 Align Capital,,,lmm-pe,not_found,2026-11-29
 Mill Point Capital,,,lmm-pe,not_found,2026-11-29
-Trinity Hunt Partners,,,lmm-pe,not_found,2026-11-29
+Trinity Hunt Partners,lever,trinityhunt,lmm-pe,ok,2026-11-29
 Prairie Capital,,,lmm-pe,not_found,2026-11-29
 Sentinel Capital Partners,,,lmm-pe,not_found,2026-11-29
 Gauge Capital,,,lmm-pe,not_found,2026-11-29
@@ -1530,12 +1530,12 @@ Freeman Spogli,,,lmm-pe,not_found,2026-11-29
 Lightyear Capital,,,lmm-pe,not_found,2026-11-29
 Siris Capital,,,lmm-pe,not_found,2026-11-29
 Housatonic Partners,,,lmm-pe,not_found,2026-11-29
-Bertram Capital,,,lmm-pe,not_found,2026-11-29
+Bertram Capital,greenhouse,bertramcapitalmanagement,lmm-pe,ok,2026-11-29
 Serent Capital,,,lmm-pe,not_found,2026-11-29
 Mainsail Partners,,,lmm-pe,not_found,2026-11-29
 Spectrum Equity,,,lmm-pe,not_found,2026-11-29
 Brighton Park Capital,,,lmm-pe,not_found,2026-11-29
-PSG Equity,,,lmm-pe,not_found,2026-11-29
+PSG Equity,workday,psgequity|wd5|PSG_External_Careers,lmm-pe,ok,2026-11-29
 Five Elms Capital,,,lmm-pe,not_found,2026-11-29
 Bregal Sagemount,,,lmm-pe,not_found,2026-11-29
 Frontier Growth,,,lmm-pe,not_found,2026-11-29
@@ -1579,10 +1579,10 @@ Branford Castle,,,lmm-pe,not_found,2026-11-29
 CI Capital Partners,,,lmm-pe,not_found,2026-11-29
 Halifax Group,,,lmm-pe,not_found,2026-11-29
 Parthenon Capital,,,lmm-pe,not_found,2026-11-29
-Summit Partners,,,lmm-pe,not_found,2026-11-29
+Summit Partners,greenhouse,summitpartnerslp,lmm-pe,ok,2026-11-29
 TA Associates,,,lmm-pe,not_found,2026-11-29
 Great Hill Partners,,,lmm-pe,not_found,2026-11-29
-JMI Equity,,,lmm-pe,not_found,2026-11-29
+JMI Equity,lever,jmi,lmm-pe,ok,2026-11-29
 Accel-KKR,,,lmm-pe,not_found,2026-11-29
 Vista Equity Partners,,,lmm-pe,not_found,2026-11-29
 Francisco Partners,,,lmm-pe,not_found,2026-11-29
@@ -1632,10 +1632,10 @@ LongWater Opportunities,,,lmm-pe,not_found,2026-11-29
 Rand Capital,,,lmm-pe,not_found,2026-11-29
 Chicago Atlantic,,,lmm-pe,not_found,2026-11-29
 Abacus Finance,,,lmm-pe,not_found,2026-11-29
-Cerberus,,,lmm-pe,not_found,2026-11-29
+Cerberus,workday,cerberus|wd1|CerberusCareers,lmm-pe,ok,2026-11-29
 Gauge,,,lmm-pe,not_found,2026-11-29
 Alvarium,,,lmm-pe,not_found,2026-11-29
-Bain Capital Credit,,,lmm-pe,not_found,2026-11-29
+Bain Capital Credit,workday,baincapital|wd1|External_Public,lmm-pe,ok,2026-11-29
 Pacific Lake Partners,,,search-fund-investor,not_found,2026-11-29
 Relay Investments,,,search-fund-investor,not_found,2026-11-29
 Search Fund Partners,,,search-fund-investor,not_found,2026-11-29
@@ -1644,7 +1644,7 @@ Peterson Partners,,,search-fund-investor,not_found,2026-11-29
 Endurance Search Partners,,,search-fund-investor,not_found,2026-11-29
 Trilogy Search Partners,,,search-fund-investor,not_found,2026-11-29
 Hunter Search Partners,,,search-fund-investor,not_found,2026-11-29
-Search Fund Accelerator,,,search-fund-investor,not_found,2026-11-29
+Search Fund Accelerator,workable,sfa,search-fund-investor,ok,2026-11-29
 Broadtree Partners,,,search-fund-investor,not_found,2026-11-29
 Saltoun Capital,,,search-fund-investor,not_found,2026-11-29
 Kinderhook Search,,,search-fund-investor,not_found,2026-11-29
