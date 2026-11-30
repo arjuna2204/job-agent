@@ -56,12 +56,22 @@ def domain_guesses(name):
 
 def links(page_html, base):
     for m in re.finditer(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page_html, re.I | re.S):
-        href = urllib.parse.urljoin(base, html.unescape(m.group(1)).strip())
+        try:
+            href = urllib.parse.urljoin(base, html.unescape(m.group(1)).strip())
+        except ValueError:
+            continue
         text = re.sub(r"\s+", " ", finder.html_to_text(m.group(2))).strip()
         yield href, text
 
 
 def discover_one(company):
+    try:
+        return _discover_one(company)
+    except Exception:
+        return {"company": company, "homepage": "", "careers_url": "", "ats_hint": "", "checked": finder.now_iso()[:10]}
+
+
+def _discover_one(company):
     name_words = [w for w in re.findall(r"[a-z]+", company.lower()) if w not in SUFFIXES and len(w) > 2]
     for home in domain_guesses(company):
         final, page = fetch(home)
@@ -107,6 +117,13 @@ def discover():
 
 
 def postings(company, url):
+    try:
+        return _postings(company, url)
+    except Exception:
+        return []
+
+
+def _postings(company, url):
     final, page = fetch(url)
     if not page:
         return []
