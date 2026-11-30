@@ -52,6 +52,9 @@ jobs:
       - name: Poll every company
         run: python finder.py poll
 
+      - name: Check plain career pages (firms without a job board)
+        run: python tools/careers_watch.py scan || true
+
       - name: Save job database
         if: always()
         uses: actions/cache/save@v4
@@ -64,5 +67,6 @@ jobs:
           git config user.name "job-finder-bot"
           git config user.email "job-finder-bot@users.noreply.github.com"
           git add watchlist.csv data/*.csv data/screened.txt || true
+          git add data/careers_seen.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Nightly results $(date -u +%F)"
           git pull --rebase --autostash && git push

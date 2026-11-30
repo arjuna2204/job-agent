@@ -93,6 +93,22 @@ def plan(apply_json, applied_json):
                                date_formula(r["posted"]), date_formula(today), url, False])
             links_apply.add(url)
 
+    # 2b) postings found on plain career pages (tools/careers_watch.py)
+    cpath = os.path.join(ROOT, "data", "careers_found.csv")
+    if os.path.exists(cpath):
+        import re as _re
+        for r in csv.DictReader(open(cpath)):
+            url = (r.get("url") or r.get("page") or "").strip()
+            if not url:
+                continue
+            if url == (r.get("page") or "").strip():  # posting has no own link: make it unique per title
+                url = url.split("#")[0] + "#" + _re.sub(r"[^a-z0-9]+", "-", r["title"].lower()).strip("-")
+            if url in links_apply or url in known_urls:
+                continue
+            apply_rows.append([r["company"], r["title"], rating(r.get("priority")), r.get("location") or "(see career page)",
+                               "", date_formula(today), url, False])
+            links_apply.add(url)
+
     # 3) new applications (excluding ones he ticked himself, already visible on tab 1)
     have = {((x[1] if len(x) > 1 else "").lower(), (x[2] if len(x) > 2 else "").lower()) for x in sheet_applied}
     applied_rows = []
