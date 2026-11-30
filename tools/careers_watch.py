@@ -179,7 +179,8 @@ def _postings(company, url):
 
 
 def scan():
-    pages = [r for r in csv.DictReader(open(PAGES)) if r.get("careers_url")] if PAGES.exists() else []
+    tracked = {r["company"] for r in finder.load_watchlist() if r.get("ats")}  # board already polled
+    pages = [r for r in csv.DictReader(open(PAGES)) if r.get("careers_url") and r["company"] not in tracked] if PAGES.exists() else []
     seen = set(json.load(open(SEEN))) if SEEN.exists() else set()
     first_run = not SEEN.exists()
     rows = list(csv.DictReader(open(FOUND))) if FOUND.exists() else []
