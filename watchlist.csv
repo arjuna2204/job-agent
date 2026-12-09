@@ -1689,7 +1689,7 @@ AlTi Global,,,family-office,not_found,2026-12-08
 Arnhold,,,family-office,not_found,2026-12-08
 Kingdon Capital,,,family-office,not_found,2026-12-08
 Duquesne Family Office,,,family-office,not_found,2026-12-08
-Tudor Investment,,,family-office,not_found,2026-12-08
+Tudor Investment,greenhouse,tudorgroup,family-office,ok,2026-12-08
 Maverick Capital,,,family-office,not_found,2026-12-08
 Ballmer Group,,,family-office,not_found,2026-12-08
 Bloomberg Philanthropies,,,family-office,not_found,2026-12-08
@@ -1700,18 +1700,18 @@ Lone Pine Capital,greenhouse,lonepinecapital,family-office,ok,2026-12-08
 Bessemer Trust,,,wealth-management,not_found,2026-12-08
 Fiduciary Trust International,,,wealth-management,not_found,2026-12-08
 Silvercrest Asset Management,,,wealth-management,not_found,2026-12-08
-Brown Advisory,,,wealth-management,not_found,2026-12-08
+Brown Advisory,workday,brownadvisory|wd1|Brown,wealth-management,ok,2026-12-08
 Cresset,,,wealth-management,not_found,2026-12-08
 Aspiriant,,,wealth-management,not_found,2026-12-08
 Fisher Investments,,,wealth-management,not_found,2026-12-08
 Edelman Financial Engines,,,wealth-management,not_found,2026-12-08
 Creative Planning,,,wealth-management,not_found,2026-12-08
 CAPTRUST,,,wealth-management,not_found,2026-12-08
-Mariner,,,wealth-management,not_found,2026-12-08
+Mariner,ashby,mariner-careers,wealth-management,ok,2026-12-08
 Wealth Enhancement Group,,,wealth-management,not_found,2026-12-08
 Arta Finance,ashby,artafinance,wealth-management,ok,2026-12-08
 Carson Group,,,wealth-management,not_found,2026-12-08
-Corient,,,wealth-management,not_found,2026-12-08
+Corient,workday,ci|wd3|CORIENT_EXTERNAL_CAREER-SITE,wealth-management,ok,2026-12-08
 Beacon Pointe,,,wealth-management,not_found,2026-12-08
 Wealthspire,,,wealth-management,not_found,2026-12-08
 Origin Financial,,,wealth-management,not_found,2026-12-08
@@ -1732,7 +1732,7 @@ Rockefeller Global Family Office,,,wealth-management,not_found,2026-12-08
 Lido Advisors,,,wealth-management,not_found,2026-12-08
 Savant Wealth Management,,,wealth-management,not_found,2026-12-08
 Kestra Financial,,,wealth-management,not_found,2026-12-08
-Cambridge Associates,,,endowment-ocio,not_found,2026-12-08
+Cambridge Associates,workday,cambridgeassociates|wd5|Cambridge_Associates,endowment-ocio,ok,2026-12-08
 Hirtle Callaghan,,,endowment-ocio,not_found,2026-12-08
 Commonfund,,,endowment-ocio,not_found,2026-12-08
 Investure,,,endowment-ocio,not_found,2026-12-08
@@ -1745,7 +1745,7 @@ NEPC,,,endowment-ocio,not_found,2026-12-08
 Verger Capital,,,endowment-ocio,not_found,2026-12-08
 Aksia,greenhouse,aksia,endowment-ocio,ok,2026-12-08
 Albourne,,,endowment-ocio,not_found,2026-12-08
-Russell Investments,,,endowment-ocio,not_found,2026-12-08
+Russell Investments,workday,russell|wd5|russellinvestments,endowment-ocio,ok,2026-12-08
 Harvard Management Company,,,endowment-ocio,not_found,2026-12-08
 Columbia Investment Management Company,,,endowment-ocio,not_found,2026-12-08
 MIT Investment Management Company,,,endowment-ocio,not_found,2026-12-08
@@ -1755,7 +1755,7 @@ DUMAC,,,endowment-ocio,not_found,2026-12-08
 Princeton University Investment Company,,,endowment-ocio,not_found,2026-12-08
 Yale Investments Office,greenhouse,yaleinvestmentsoffice,endowment-ocio,ok,2026-12-08
 Penn Office of Investments,,,endowment-ocio,not_found,2026-12-08
-Gates Foundation,,,endowment-ocio,not_found,2026-12-08
+Gates Foundation,workday,gatesfoundation|wd1|Gates,endowment-ocio,ok,2026-12-08
 Ford Foundation,,,endowment-ocio,not_found,2026-12-08
 Rockefeller Foundation,,,endowment-ocio,not_found,2026-12-08
 Mellon Foundation,,,endowment-ocio,not_found,2026-12-08
@@ -1766,7 +1766,7 @@ Callan,lever,callan,endowment-ocio,ok,2026-12-08
 Wilshire,,,endowment-ocio,not_found,2026-12-08
 Fund Evaluation Group,,,endowment-ocio,not_found,2026-12-08
 Mercer,,,endowment-ocio,not_found,2026-12-08
-Hippo,,,insurance,not_found,2026-12-08
+Hippo,greenhouse,hippo70,insurance,ok,2026-12-08
 Root Insurance,,,insurance,not_found,2026-12-08
 Next Insurance,,,insurance,not_found,2026-12-08
 Ladder,ashby,ladder,insurance,ok,2026-12-08
@@ -1781,7 +1781,7 @@ Relay Insurance,,,insurance,not_found,2026-12-08
 Thimble,lever,thimble,insurance,ok,2026-12-08
 Vesttoo,,,insurance,not_found,2026-12-08
 Atticus,ashby,atticus,insurance,ok,2026-12-08
-Harper,,,insurance,not_found,2026-12-08
+Harper,ashby,harperinsure,insurance,ok,2026-12-08
 Corgi Insurance,,,insurance,not_found,2026-12-08
 Trustlayer,,,insurance,not_found,2026-12-08
 Indio,,,insurance,not_found,2026-12-08
@@ -1801,7 +1801,7 @@ Way.com,,,insurance,not_found,2026-12-08
 Chubb,,,insurance,not_found,2026-12-08
 AIG,workday,aig|wd1|Aig,insurance,ok,2026-12-08
 MetLife,,,insurance,not_found,2026-12-08
-The Hartford,,,insurance,not_found,2026-12-08
+The Hartford,workday,thehartford|wd5|Careers_External,insurance,ok,2026-12-08
 Liberty Mutual,,,insurance,not_found,2026-12-08
 MassMutual,,,insurance,not_found,2026-12-08
 New York Life,,,insurance,not_found,2026-12-08
@@ -1809,7 +1809,7 @@ Guardian Life,,,insurance,not_found,2026-12-08
 Northwestern Mutual,,,insurance,not_found,2026-12-08
 Nationwide,,,insurance,not_found,2026-12-08
 Progressive,,,insurance,not_found,2026-12-08
-Markel,,,insurance,not_found,2026-12-08
+Markel,workday,markelcorp|wd5|GlobalCareers,insurance,ok,2026-12-08
 W. R. Berkley,,,insurance,not_found,2026-12-08
 Swiss Re,,,insurance,not_found,2026-12-08
 Munich Re,,,insurance,not_found,2026-12-08
@@ -1823,7 +1823,7 @@ Gallagher,,,insurance,not_found,2026-12-08
 Brown & Brown,workday,bbinsurance|wd1|Careers,insurance,ok,2026-12-08
 Lockton,,,insurance,not_found,2026-12-08
 Howden,,,insurance,not_found,2026-12-08
-Ryan Specialty,,,insurance,not_found,2026-12-08
+Ryan Specialty,workday,ryansg|wd5|Ryan_Specialty_Career_Site,insurance,ok,2026-12-08
 Athene,workday,athene|wd5|Athene_Careers,insurance,ok,2026-12-08
 Brighthouse Financial,,,insurance,not_found,2026-12-08
 Global Atlantic,,,insurance,not_found,2026-12-08
