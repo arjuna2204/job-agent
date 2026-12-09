@@ -32,7 +32,7 @@ n,sent,company,title,location,url,ats,status,live,posted,min_years,comp,check_no
 31,2026-11-08,Stensul,Sales Development Representative,"New York, NY",https://jobs.ashbyhq.com/stensul/c762466b-f539-4f33-ac5f-88b8fb825bf1,ashby,new,yes,2026-11-05,,,
 32,2026-11-08,Permutive,Sales Development Representative,"New York, NY",https://jobs.ashbyhq.com/permutive/90613cd4-511a-4a36-bcaa-ba384b555d82,ashby,new,no,,,,
 33,2026-11-08,Swarmia,Business Development Representative,"New York, NY",https://jobs.ashbyhq.com/swarmia/de785289-22cb-4f31-816c-4c0d6877292f,ashby,new,yes,2026-11-04,1,$110K – $140K • Offers Equity,
-34,2026-11-08,Profound,Strategic Partnerships Associate,"New York, NY",https://jobs.ashbyhq.com/profound/fe66d0f7-9bc5-4d90-8b60-e3310f69ccbe,ashby,new,yes,2026-10-29,3,$90K – $115K • Offers Equity,
+34,2026-11-08,Profound,Strategic Partnerships Associate,"New York, NY",https://jobs.ashbyhq.com/profound/fe66d0f7-9bc5-4d90-8b60-e3310f69ccbe,ashby,new,yes,2026-10-29,3,$135K – $175K • Offers Equity,
 35,2026-11-08,JPMorgan Chase,"Public Finance, Investor Marketing and Credit Analysis, Analyst","New York, NY",https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210804126,other,new,,,,,not an Ashby/Greenhouse/Lever link; check manually
 36,2026-11-08,Macquarie,"Analyst, Infrastructure Private Equity (Transportation)","New York, NY",https://recruitment.macquarie.com/en_US/careers/JobDetail/Analyst-Infrastructure-Private-Equity-Transportation/24422,other,new,,,,,not an Ashby/Greenhouse/Lever link; check manually
 37,2026-11-08,JPMorgan Asset & Wealth Management,Private Credit Analyst (GAIS),"New York, NY",https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210800635,other,new,,,,,not an Ashby/Greenhouse/Lever link; check manually
@@ -46,7 +46,7 @@ n,sent,company,title,location,url,ats,status,live,posted,min_years,comp,check_no
 45,2026-11-08,JPMorgan Asset Management,Private Equity Group Investor Relations Analyst/Associate,"New York, NY",https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210779863,other,new,,,,,not an Ashby/Greenhouse/Lever link; check manually
 46,2026-11-08,Morgan Stanley,"Equity Research Analyst/Associate, Utilities & Clean Tech","New York, NY",https://ms.wd5.myworkdayjobs.com/en-US/External/job/Equity-Research---Analyst-Associate--Utilities---Clean-Tech-Associate--New-York-_JR046350-1,workday,new,yes,2026-11-08,,,
 47,2026-11-08,Neuberger Berman,"Program Analyst, Private Markets Investment Monitoring","New York, NY",https://nb.wd1.myworkdayjobs.com/en-US/NBCareers/job/Program-Analyst---Private-Markets-Investment-Monitoring_R0012784,workday,applied-at-company,yes,2026-11-08,,,
-48,2026-11-08,Flipturn,Growth Associate,"New York, NY",https://jobs.ashbyhq.com/flipturn/b9e007ee-cbf8-4594-b8a3-deb128985970,ashby,new,yes,2026-04-02,4,$100K – $130K • Offers Equity • Offers Commission,
+48,2026-11-08,Flipturn,Growth Associate,"New York, NY",https://jobs.ashbyhq.com/flipturn/b9e007ee-cbf8-4594-b8a3-deb128985970,ashby,new,no,,,,
 49,2026-11-08,Warp,Sales Development Representative,"New York, NY",https://jobs.ashbyhq.com/warp/8fa78ab4-b9bf-4856-995a-f0c930aefa2e,ashby,new,yes,2026-11-03,1,$105K – $130K • Offers Equity • Offers Commission,
 50,2026-11-08,Footprint,Sales Development Representative,"New York, NY",https://jobs.ashbyhq.com/footprint/5c23d4ee-de89-4599-a2a3-b8aa064b95f3,ashby,new,yes,2026-06-16,0,$80K – $120K • Offers Equity,
 51,2026-11-08,Dandy,Business Development Representative,"New York, NY",https://jobs.ashbyhq.com/Dandy/ab4d88b1-4a75-424a-bfa5-2b5cc7cb47de,ashby,new,yes,2026-10-01,,$65K • $25K Commission,
@@ -129,3 +129,5 @@ n,sent,company,title,location,url,ats,status,live,posted,min_years,comp,check_no
 128,2026-12-06,Fairground,"SDR (Full-Time, New York)","New York, NY",https://jobs.ashbyhq.com/Fairground/d36d21da-aa60-4056-817d-9be83921a9d1,ashby,applied,yes,2026-12-03,,,
 129,2026-12-06,Noto,Sales Development Representative,"New York, NY",https://jobs.ashbyhq.com/noto/d6a8db9b-9ce5-4153-9c57-d3cc2bcd33b9,ashby,new,yes,2026-12-02,0,$100K • Plus equity,
 130,2026-12-07,Outset,Sales Development Representative,"New York, NY",https://jobs.ashbyhq.com/outset/2f27ce92-24e3-4f6c-bf2b-d63c442df1d6,ashby,new,yes,2026-12-04,1,$80K – $110K • Offers Equity • Offers Commission,
+131,2026-12-08,Terial,Business Development Representative (BDR),"New York, NY",https://job-boards.greenhouse.io/applytoterial/jobs/6281836004,greenhouse,new,yes,2026-12-07,0,,
+132,2026-12-08,Pulley,Sales Development Representative,"New York, NY",https://jobs.ashbyhq.com/withpulley/a74f5ae7-d489-4a46-937b-399ad584177f,ashby,new,yes,2026-12-02,,$70K – $90K • Offers Equity,
