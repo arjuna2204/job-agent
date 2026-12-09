@@ -23,7 +23,8 @@ PAGES = DATA / "careers_pages.csv"
 FOUND = DATA / "careers_found.csv"
 SEEN = DATA / "careers_seen.json"
 WATCH_SOURCES = {"small-ma-boutique", "lmm-pe", "search-fund-investor", "small-finance",
-                 "list-banks_advisory", "list-private_credit_pe", "list-am", "list-credit"}
+                 "list-banks_advisory", "list-private_credit_pe", "list-am", "list-credit",
+                 "family-office", "wealth-management", "endowment-ocio", "insurance"}
 SUFFIXES = {"partners", "capital", "group", "company", "co", "inc", "llc", "advisors", "advisory",
             "securities", "investment", "investments", "management", "equity", "holdings", "the", "and"}
 CAREER_WORDS = re.compile(r"career|join[-_ ]?us|join[-_ ]our|opportunit|jobs|work[-_ ]with[-_ ]us|recruit|hiring|open[-_ ]positions", re.I)
