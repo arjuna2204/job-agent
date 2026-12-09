@@ -351,7 +351,7 @@ Tegus,,,small-finance,not_found,2026-11-23
 Visible Alpha,,,small-finance,not_found,2026-11-23
 Bluesky Capital,,,small-finance,not_found,2026-11-23
 Stonepeak,,,small-finance,not_found,2026-11-23
-Hamilton Lane,workday,hamiltonlane|wd108|search,small-finance,ok,2026-11-23
+Hamilton Lane,workday,hamiltonlane|wd108|Search,small-finance,ok,2026-11-23
 StepStone Group,greenhouse,stepstone,small-finance,ok,2026-11-23
 Lazard,,,small-finance,not_found,2026-11-23
 Pantheon,greenhouse,pantheonpublic,instinct,ok,2026-11-24
@@ -1799,7 +1799,7 @@ Policygenius,,,insurance,not_found,2026-12-08
 Gabi,,,insurance,not_found,2026-12-08
 Way.com,,,insurance,not_found,2026-12-08
 Chubb,,,insurance,not_found,2026-12-08
-AIG,,,insurance,not_found,2026-12-08
+AIG,workday,aig|wd1|Aig,insurance,ok,2026-12-08
 MetLife,,,insurance,not_found,2026-12-08
 The Hartford,,,insurance,not_found,2026-12-08
 Liberty Mutual,,,insurance,not_found,2026-12-08
@@ -1813,23 +1813,23 @@ Markel,,,insurance,not_found,2026-12-08
 W. R. Berkley,,,insurance,not_found,2026-12-08
 Swiss Re,,,insurance,not_found,2026-12-08
 Munich Re,,,insurance,not_found,2026-12-08
-Everest Group,,,insurance,not_found,2026-12-08
-AXIS Capital,,,insurance,not_found,2026-12-08
+Everest Group,workday,everestre|wd5|External,insurance,ok,2026-12-08
+AXIS Capital,workday,axis|wd3|External_Career_Site,insurance,ok,2026-12-08
 AXA XL,,,insurance,not_found,2026-12-08
-Marsh McLennan,,,insurance,not_found,2026-12-08
+Marsh McLennan,workday,mmc|wd1|Careers,insurance,ok,2026-12-08
 Aon,,,insurance,not_found,2026-12-08
 WTW,,,insurance,not_found,2026-12-08
 Gallagher,,,insurance,not_found,2026-12-08
-Brown & Brown,,,insurance,not_found,2026-12-08
+Brown & Brown,workday,bbinsurance|wd1|Careers,insurance,ok,2026-12-08
 Lockton,,,insurance,not_found,2026-12-08
 Howden,,,insurance,not_found,2026-12-08
 Ryan Specialty,,,insurance,not_found,2026-12-08
-Athene,,,insurance,not_found,2026-12-08
+Athene,workday,athene|wd5|Athene_Careers,insurance,ok,2026-12-08
 Brighthouse Financial,,,insurance,not_found,2026-12-08
 Global Atlantic,,,insurance,not_found,2026-12-08
 Fortitude Re,,,insurance,not_found,2026-12-08
-Corebridge Financial,,,insurance,not_found,2026-12-08
-Lincoln Financial,greenhouse,lincoln,insurance,ok,2026-12-08
+Corebridge Financial,workday,corebridgefinancial|wd1|Corebridgefinancial,insurance,ok,2026-12-08
+Lincoln Financial,,,insurance,not_found,2026-12-08
 Equitable,,,insurance,not_found,2026-12-08
 TIAA,,,insurance,not_found,2026-12-08
 Principal Financial Group,,,insurance,not_found,2026-12-08
