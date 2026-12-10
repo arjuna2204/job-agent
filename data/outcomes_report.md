@@ -1,34 +1,50 @@
-# Job search outcomes (updated 2026-11-28)
+# Job search outcomes (updated 2026-12-10)
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 137 | 1 | 16 | 120 | 1% |
-| GTM / sales | 33 | 1 | 4 | 28 | 3% |
-| Product | 1 | 0 | 0 | 1 | 0% |
-| Finance / strategy / valuation | 14 | 0 | 1 | 13 | 0% |
-| Other analyst / associate | 27 | 0 | 3 | 24 | 0% |
-| Other | 62 | 0 | 8 | 54 | 0% |
+| All | 219 | 7 | 42 | 170 | 3% |
+| GTM / sales | 58 | 6 | 16 | 36 | 10% |
+| Product | 2 | 0 | 0 | 2 | 0% |
+| Finance / strategy / valuation | 24 | 0 | 4 | 20 | 0% |
+| Other analyst / associate | 55 | 1 | 12 | 42 | 2% |
+| Other | 80 | 0 | 10 | 70 | 0% |
 
 ## Positive replies
 
 - 2026-11-25: **Ramp** — Partner Development Representative (interview)
+- 2026-11-26: **Ramp** — Partner Development Representative (interview)
+- 2026-12-01: **Reachdesk** — Business Development Representative (interview)
+- 2026-12-01: **Reachdesk** — Business Development Representative (assessment)
+- 2026-12-01: **Checkout.com** — BDR Talent Program (New York) (assessment)
+- 2026-12-01: **Nü Androids** — Brand Ambassador (interview)
+- 2026-12-01: **Reachdesk** — Business Development Representative (assessment)
+- 2026-12-02: **Guidepoint** — Business Development Associate (interview)
+- 2026-12-02: **Guidepoint** — Business Development Associate (interview)
+- 2026-12-04: **Profound** — GTM Associate (interview)
+- 2026-12-07: **Profound** — GTM Associate (interview)
+- 2026-12-08: **AllianceBernstein** — Private Wealth Associate-SD (assessment)
+- 2026-12-08: **Checkout.com** — BDR Talent Program (New York) (assessment)
+- 2026-12-08: **LangChain** — Sales Development Representative (SF) (interview)
+- 2026-12-08: **LangChain** — Sales Development Representative (SF) (interview)
+- 2026-12-09: **Ramp** — Partner Development Representative | Reseller (interview)
+- 2026-12-09: **Ramp** — Partner Development Representative | Reseller (interview)
 
 ## Recent rejections
 
-- 2026-11-26: Truist — Securitized Products Originations Analyst I (rejected)
-- 2026-11-25: BNY — 2027 BNY Analyst Program - BNY Wealth (rejected)
-- 2026-11-25: BNY — 2027 BNY Analyst Program - Investment Management (filled)
-- 2026-11-25: Omnea — (not stated) (rejected)
-- 2026-11-24: Pave — Sales Development Representative (rejected)
-- 2026-11-23: Oscilar — Business Development Representative (US) (rejected)
-- 2026-11-23: Nory — Business Development Representative (US - NYC) (rejected)
-- 2026-11-22: Kalshi — Data Sales (rejected)
-- 2026-11-20: Baron Capital — Analyst/Associate, Investor Solutions Specialist (rejected)
-- 2026-11-19: Secretariat — (not stated) (rejected)
-- 2026-11-18: Citi — Clean Energy Finance - Analyst, Portfolio Management (rejected)
-- 2026-11-18: Bridgewater Associates — (not stated) (rejected)
-- 2026-11-18: General Atlantic — (not stated) (rejected)
-- 2026-11-18: Metaview — Sales Development Representative, New York (rejected)
-- 2026-11-17: Brown Brothers Harriman — (not stated) (rejected)
+- 2026-12-08: Brown Brothers Harriman — (not stated) (rejected)
+- 2026-12-08: Virtu Financial — Business Development Analyst (rejected)
+- 2026-12-07: DESRI — Analyst, Investment & Acquisitions (Summer/Fall 2027) (rejected)
+- 2026-12-07: American Express — Analyst, U.S. Third Party Partners (TPP) Pricing (rejected)
+- 2026-12-07: Pliant — Growth Operations Analyst (rejected)
+- 2026-12-06: Tenable — Investor Relations Analyst (rejected)
+- 2026-12-04: Curri — Outside Sales Representative (New York, NY) (rejected)
+- 2026-12-04: Invenergy — Analyst, Renewable Development (rejected)
+- 2026-12-04: Airwallex — Sales Development Representative, Mid Market (rejected)
+- 2026-12-04: Reachdesk — Business Development Representative (rejected)
+- 2026-12-04: Onshore — Business Development Associate (rejected)
+- 2026-12-03: Linq — (not stated) (rejected)
+- 2026-12-03: Verse Medical — (not stated) (rejected)
+- 2026-12-03: EliseAI — Revenue Operations Associate (rejected)
+- 2026-12-03: Warp — Sales Development Representative (rejected)
 
-_2 replies are for applications not in applied.csv (applied before tracking started)._
+_1 replies are for applications not in applied.csv (applied before tracking started)._
