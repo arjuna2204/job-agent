@@ -2,8 +2,7 @@ name: job-finder
 
 on:
   schedule:
-    - cron: "52 16 * * *"     # ~11:52am ET (16:52 UTC)
-    - cron: "52 22 * * *"     # ~5:52pm ET (22:52 UTC)
+    - cron: "17 13 * * *"     # ~8:17am ET (13:17 UTC), off the hour so GitHub's delay is shorter; results ready for the 11:43am shortlist
     - cron: "41 7 * * 0"      # Sundays ~2:41am ET: discovery + poll
   workflow_dispatch:
     inputs:
