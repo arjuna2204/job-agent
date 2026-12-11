@@ -2,12 +2,12 @@
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 219 | 7 | 44 | 168 | 3% |
+| All | 219 | 7 | 45 | 167 | 3% |
 | GTM / sales | 58 | 6 | 18 | 34 | 10% |
 | Product | 2 | 0 | 0 | 2 | 0% |
 | Finance / strategy / valuation | 24 | 0 | 4 | 20 | 0% |
 | Other analyst / associate | 55 | 1 | 12 | 42 | 2% |
-| Other | 80 | 0 | 10 | 70 | 0% |
+| Other | 80 | 0 | 11 | 69 | 0% |
 
 ## Positive replies
 
@@ -32,6 +32,7 @@
 
 ## Recent rejections
 
+- 2026-12-11: RTX — Project Analyst (rejected)
 - 2026-12-10: Krea — AI Growth Specialist (BDR) (rejected)
 - 2026-12-10: Tracksuit — Sales Development Representative (rejected)
 - 2026-12-08: Brown Brothers Harriman — (not stated) (rejected)
@@ -46,6 +47,5 @@
 - 2026-12-04: Reachdesk — Business Development Representative (rejected)
 - 2026-12-04: Onshore — Business Development Associate (rejected)
 - 2026-12-03: Linq — (not stated) (rejected)
-- 2026-12-03: Verse Medical — (not stated) (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
