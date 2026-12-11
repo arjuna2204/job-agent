@@ -1,4 +1,4 @@
-# Job search outcomes (updated 2026-12-10)
+# Job search outcomes (updated 2026-12-11)
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
@@ -28,6 +28,7 @@
 - 2026-12-08: **LangChain** — Sales Development Representative (SF) (interview)
 - 2026-12-09: **Ramp** — Partner Development Representative | Reseller (interview)
 - 2026-12-09: **Ramp** — Partner Development Representative | Reseller (interview)
+- 2026-12-11: **Nü Androids** — Brand Ambassador (offer)
 
 ## Recent rejections
 
@@ -47,4 +48,4 @@
 - 2026-12-03: Linq — (not stated) (rejected)
 - 2026-12-03: Verse Medical — (not stated) (rejected)
 
-_1 replies are for applications not in applied.csv (applied before tracking started)._
+_2 replies are for applications not in applied.csv (applied before tracking started)._
