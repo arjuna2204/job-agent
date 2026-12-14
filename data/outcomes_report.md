@@ -1,12 +1,12 @@
-# Job search outcomes (updated 2026-12-13)
+# Job search outcomes (updated 2026-12-14)
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 219 | 7 | 47 | 165 | 3% |
+| All | 219 | 7 | 48 | 164 | 3% |
 | GTM / sales | 58 | 6 | 19 | 33 | 10% |
 | Product | 2 | 0 | 0 | 2 | 0% |
 | Finance / strategy / valuation | 24 | 0 | 5 | 19 | 0% |
-| Other analyst / associate | 55 | 1 | 12 | 42 | 2% |
+| Other analyst / associate | 55 | 1 | 13 | 41 | 2% |
 | Other | 80 | 0 | 11 | 69 | 0% |
 
 ## Positive replies
@@ -32,6 +32,7 @@
 
 ## Recent rejections
 
+- 2026-12-14: Method Security — Finance Operations (rejected)
 - 2026-12-11: Noto — Account Executive, Winback (rejected)
 - 2026-12-11: Clipboard — FP&A Analyst (rejected)
 - 2026-12-11: RTX — Project Analyst (rejected)
@@ -46,6 +47,5 @@
 - 2026-12-04: Curri — Outside Sales Representative (New York, NY) (rejected)
 - 2026-12-04: Invenergy — Analyst, Renewable Development (rejected)
 - 2026-12-04: Airwallex — Sales Development Representative, Mid Market (rejected)
-- 2026-12-04: Reachdesk — Business Development Representative (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
