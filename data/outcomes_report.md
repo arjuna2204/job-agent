@@ -2,12 +2,12 @@
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 219 | 7 | 48 | 164 | 3% |
-| GTM / sales | 58 | 6 | 19 | 33 | 10% |
+| All | 227 | 7 | 49 | 171 | 3% |
+| GTM / sales | 63 | 6 | 19 | 38 | 10% |
 | Product | 2 | 0 | 0 | 2 | 0% |
-| Finance / strategy / valuation | 24 | 0 | 5 | 19 | 0% |
-| Other analyst / associate | 55 | 1 | 13 | 41 | 2% |
-| Other | 80 | 0 | 11 | 69 | 0% |
+| Finance / strategy / valuation | 25 | 0 | 5 | 20 | 0% |
+| Other analyst / associate | 57 | 1 | 13 | 43 | 2% |
+| Other | 80 | 0 | 12 | 68 | 0% |
 
 ## Positive replies
 
@@ -29,9 +29,11 @@
 - 2026-12-09: **Ramp** — Partner Development Representative | Reseller (interview)
 - 2026-12-09: **Ramp** — Partner Development Representative | Reseller (interview)
 - 2026-12-11: **Nü Androids** — Brand Ambassador (offer)
+- 2026-12-14: **AllianceBernstein** — Private Wealth Associate-SD (interview)
 
 ## Recent rejections
 
+- 2026-12-14: Scotiabank — Analyst, Infrastructure & Project Finance (filled)
 - 2026-12-14: Method Security — Finance Operations (rejected)
 - 2026-12-11: Noto — Account Executive, Winback (rejected)
 - 2026-12-11: Clipboard — FP&A Analyst (rejected)
@@ -46,6 +48,5 @@
 - 2026-12-06: Tenable — Investor Relations Analyst (rejected)
 - 2026-12-04: Curri — Outside Sales Representative (New York, NY) (rejected)
 - 2026-12-04: Invenergy — Analyst, Renewable Development (rejected)
-- 2026-12-04: Airwallex — Sales Development Representative, Mid Market (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
