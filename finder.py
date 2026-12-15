@@ -43,7 +43,7 @@ WATCHLIST_PATH = ROOT / "watchlist.csv"
 DB_PATH = DATA / "jobs.db"
 WATCH_FIELDS = ["company", "ats", "slug", "source", "status", "added"]
 UA = "Mozilla/5.0 (Macintosh) personal-job-finder/1.0"
-ATS_LIST = ["greenhouse", "lever", "ashby"]  # tried by `detect`; workday is added from links
+ATS_LIST = ["greenhouse", "lever", "ashby", "dover"]  # tried by `detect`; workday is added from links
 
 
 # ---------------------------------------------------------------- utilities
@@ -337,6 +337,42 @@ def fetch_bamboohr(slug, company):
     return True, out
 
 
+DOVER_API = "https://jobs.dover.com/api/v1"
+
+
+def fetch_dover(slug, company):
+    """Dover careers pages live at jobs.dover.com/<slug>. The slug resolves to a client id, the
+    client id lists open jobs, and each job's detail call has the description and created date."""
+    status, info = http_get_json(f"{DOVER_API}/careers-page-slug/{urllib.parse.quote(slug)}")
+    if status != 200 or not isinstance(info, dict) or not info.get("id"):
+        return False, []
+    cid, name = info["id"], info.get("name") or company
+    status, data = http_get_json(f"{DOVER_API}/careers-page/{cid}/jobs?limit=300&offset=0")
+    if status != 200 or not isinstance(data, dict) or not isinstance(data.get("results"), list):
+        return False, []
+    out = []
+    for j in data["results"]:
+        if not j.get("is_published", True) or j.get("is_sample"):
+            continue
+        locs = [l.get("name") or (l.get("location_option") or {}).get("display_name") or "" for l in j.get("locations") or []]
+        wt = (j.get("workplace_type") or "").lower()
+        loc = " | ".join(x for x in locs if x) or ("Remote" if wt == "remote" else "")
+        url = f"https://jobs.dover.com/{urllib.parse.quote(name)}/{j.get('id')}"
+        job = {"id": f"dover:{slug}:{j.get('id')}", "company": name, "ats": "dover", "slug": slug,
+               "title": (j.get("title") or "").strip(), "location": loc,
+               "remote": int(wt == "remote" or "remote" in loc.lower()), "department": "",
+               "url": url, "apply_url": url, "posted": "", "description": "", "compensation": ""}
+        st, det = http_get_json(f"{DOVER_API}/inbound/application-portal-job/{j.get('id')}")
+        if st == 200 and isinstance(det, dict):
+            job["description"] = html_to_text(det.get("user_provided_description") or "")[:20000]
+            job["posted"] = (det.get("created") or "")[:19] + ("+00:00" if det.get("created") else "")
+            c = det.get("compensation") or {}
+            if c.get("lower_bound") or c.get("upper_bound"):
+                job["compensation"] = f"{c.get('currency_code') or 'USD'} {c.get('lower_bound') or ''}-{c.get('upper_bound') or ''} {(c.get('salary_range_type') or '').lower()}".strip()
+        out.append(job)
+    return True, out
+
+
 def fetch_board(ats, slug, company):
     """Return (ok, jobs). ok=False means the board could not be read."""
     if ats == "workday":
@@ -345,6 +381,8 @@ def fetch_board(ats, slug, company):
         return fetch_workable(slug, company)
     if ats == "bamboohr":
         return fetch_bamboohr(slug, company)
+    if ats == "dover":
+        return fetch_dover(slug, company)
     status, data = http_get_json(board_url(ats, slug))
     if ats == "greenhouse" and (status != 200 or not board_exists(ats, data)):
         # boards hosted in Greenhouse's EU region live on a separate API host
@@ -364,6 +402,8 @@ SLUG_PATTERNS = [
     ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_.%~-]+)", re.I)),
 ]
 WORKABLE_RE = re.compile(r"apply\.workable\.com/([A-Za-z0-9_-]+)", re.I)
+DOVER_RE = re.compile(r"(?:jobs\.dover\.com|app\.dover\.com/jobs)/([A-Za-z0-9_-]+)(?=[/?#\"'\s<>)]|$)", re.I)
+DOVER_BAD = {"api", "static", "apply", "jobs", "careers", "embed", "inbound"}
 BAMBOO_RE = re.compile(r"https?://([a-z0-9-]+)\.bamboohr\.com/(?:careers|jobs)", re.I)
 WORKDAY_RE = re.compile(r"https?://([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)", re.I)
 BAD_SLUGS = {"embed", "v1", "jobs", "job_board", "api", "search", "robots.txt", "favicon.ico", "sitemap.xml", ""}
@@ -374,6 +414,9 @@ def slugs_from_text(text):
     for m in WORKABLE_RE.finditer(text):
         if m.group(1).lower() not in ("j", "api", "jobs"):
             found.add(("workable", m.group(1)))
+    for m in DOVER_RE.finditer(text):
+        if m.group(1).lower() not in DOVER_BAD:
+            found.add(("dover", m.group(1).lower()))
     for m in BAMBOO_RE.finditer(text):
         found.add(("bamboohr", m.group(1).lower()))
     for m in WORKDAY_RE.finditer(text):
@@ -943,7 +986,8 @@ def commoncrawl_slugs(max_pages, ats_filter=None, n_indexes=3):
         print("Could not reach Common Crawl index.")
         return set()
     patterns = {"greenhouse": ["boards.greenhouse.io/*", "job-boards.greenhouse.io/*"],
-                "lever": ["jobs.lever.co/*"], "ashby": ["jobs.ashbyhq.com/*"]}
+                "lever": ["jobs.lever.co/*"], "ashby": ["jobs.ashbyhq.com/*"],
+                "dover": ["jobs.dover.com/*", "app.dover.com/jobs/*"]}
     patterns = [p for a, ps in patterns.items() if not ats_filter or a in ats_filter for p in ps]
     found = set()
     for coll in colls[:n_indexes]:  # newest crawls first; older ones add boards the newest missed

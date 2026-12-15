@@ -131,7 +131,7 @@ NOT_A_TITLE = re.compile(r"http|@|\bjobs\b|coverage|appearance|criteria|insight|
 TOO_SENIOR = re.compile(r"\b(senior|sr\.?|vp|vice president|director|principal|managing|head of|lead|partner|"
                         r"second|third|2nd|3rd|manager)\b", re.I)
 ATS_HOSTS = ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "bamboohr.com", "myworkdayjobs.com",
-             "icims.com", "rippling.com", "paylocity.com", "adp.com", "jobvite.com", "smartrecruiters.com", "breezy.hr")
+             "icims.com", "rippling.com", "paylocity.com", "adp.com", "jobvite.com", "smartrecruiters.com", "breezy.hr", "dover.com")
 
 
 def looks_like_title(text):
