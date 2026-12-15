@@ -13,6 +13,12 @@ for j in jobs:
 if not ok:
     sys.exit("Dover reader failed")
 
-slugs = finder.commoncrawl_slugs(max_pages=40, ats_filter=["dover"], n_indexes=4)
-print(f"Dover boards found in Common Crawl: {len(slugs)}")
-finder.screen_and_add(slugs, "dover", finder.load_config(), limit=600)
+cache = finder.DATA / "dover_boards.txt"  # Common Crawl is slow; reuse the board list once found
+if cache.exists():
+    slugs = {("dover", s) for s in cache.read_text().split()}
+else:
+    slugs = finder.commoncrawl_slugs(max_pages=40, ats_filter=["dover"], n_indexes=4)
+    finder.DATA.mkdir(exist_ok=True)
+    cache.write_text("\n".join(sorted(s for _, s in slugs)))
+print(f"Dover boards: {len(slugs)}")
+finder.screen_and_add(slugs, "dover", finder.load_config(), limit=1300)
