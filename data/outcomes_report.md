@@ -30,9 +30,11 @@
 - 2026-12-09: **Ramp** — Partner Development Representative | Reseller (interview)
 - 2026-12-11: **Nü Androids** — Brand Ambassador (offer)
 - 2026-12-14: **AllianceBernstein** — Private Wealth Associate-SD (interview)
+- 2026-12-15: **LangChain** — Sales Development Representative (SF) (interview)
 
 ## Recent rejections
 
+- 2026-12-15: Checkout.com — BDR Talent Program (New York) (rejected)
 - 2026-12-14: Scotiabank — Analyst, Infrastructure & Project Finance (filled)
 - 2026-12-14: Method Security — Finance Operations (rejected)
 - 2026-12-11: Noto — Account Executive, Winback (rejected)
@@ -47,6 +49,5 @@
 - 2026-12-07: Pliant — Growth Operations Analyst (rejected)
 - 2026-12-06: Tenable — Investor Relations Analyst (rejected)
 - 2026-12-04: Curri — Outside Sales Representative (New York, NY) (rejected)
-- 2026-12-04: Invenergy — Analyst, Renewable Development (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
