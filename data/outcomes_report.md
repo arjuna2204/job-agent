@@ -2,11 +2,11 @@
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 227 | 7 | 49 | 171 | 3% |
-| GTM / sales | 63 | 6 | 19 | 38 | 10% |
+| All | 227 | 8 | 51 | 168 | 4% |
+| GTM / sales | 63 | 6 | 21 | 36 | 10% |
 | Product | 2 | 0 | 0 | 2 | 0% |
 | Finance / strategy / valuation | 25 | 0 | 5 | 20 | 0% |
-| Other analyst / associate | 57 | 1 | 13 | 43 | 2% |
+| Other analyst / associate | 57 | 2 | 13 | 42 | 4% |
 | Other | 80 | 0 | 12 | 68 | 0% |
 
 ## Positive replies
@@ -31,9 +31,12 @@
 - 2026-12-11: **Nü Androids** — Brand Ambassador (offer)
 - 2026-12-14: **AllianceBernstein** — Private Wealth Associate-SD (interview)
 - 2026-12-15: **LangChain** — Sales Development Representative (SF) (interview)
+- 2026-12-16: **Solar Landscape** — Funding Analyst (interview)
 
 ## Recent rejections
 
+- 2026-12-16: Hexmodal — Sales Development Representative (rejected)
+- 2026-12-16: Boulevard — Sales Development Representative (rejected)
 - 2026-12-15: Checkout.com — BDR Talent Program (New York) (rejected)
 - 2026-12-14: Scotiabank — Analyst, Infrastructure & Project Finance (filled)
 - 2026-12-14: Method Security — Finance Operations (rejected)
@@ -47,7 +50,5 @@
 - 2026-12-07: DESRI — Analyst, Investment & Acquisitions (Summer/Fall 2027) (rejected)
 - 2026-12-07: American Express — Analyst, U.S. Third Party Partners (TPP) Pricing (rejected)
 - 2026-12-07: Pliant — Growth Operations Analyst (rejected)
-- 2026-12-06: Tenable — Investor Relations Analyst (rejected)
-- 2026-12-04: Curri — Outside Sales Representative (New York, NY) (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
