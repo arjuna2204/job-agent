@@ -1,4 +1,4 @@
-# Job search outcomes (updated 2026-12-15)
+# Job search outcomes (updated 2026-12-16)
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
