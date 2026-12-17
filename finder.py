@@ -43,7 +43,7 @@ WATCHLIST_PATH = ROOT / "watchlist.csv"
 DB_PATH = DATA / "jobs.db"
 WATCH_FIELDS = ["company", "ats", "slug", "source", "status", "added"]
 UA = "Mozilla/5.0 (Macintosh) personal-job-finder/1.0"
-ATS_LIST = ["greenhouse", "lever", "ashby", "dover"]  # tried by `detect`; workday is added from links
+ATS_LIST = ["greenhouse", "lever", "ashby", "dover", "workable", "bamboohr"]  # tried by `detect`; workday is added from links
 
 
 # ---------------------------------------------------------------- utilities
@@ -987,7 +987,8 @@ def commoncrawl_slugs(max_pages, ats_filter=None, n_indexes=3):
         return set()
     patterns = {"greenhouse": ["boards.greenhouse.io/*", "job-boards.greenhouse.io/*"],
                 "lever": ["jobs.lever.co/*"], "ashby": ["jobs.ashbyhq.com/*"],
-                "dover": ["jobs.dover.com/*", "app.dover.com/jobs/*"]}
+                "dover": ["jobs.dover.com/*", "app.dover.com/jobs/*"],
+                "workable": ["apply.workable.com/*"], "bamboohr": ["*.bamboohr.com"]}
     patterns = [p for a, ps in patterns.items() if not ats_filter or a in ats_filter for p in ps]
     found = set()
     for coll in colls[:n_indexes]:  # newest crawls first; older ones add boards the newest missed
@@ -1068,7 +1069,7 @@ def cmd_check_links(args):
     out_fields = [f for f in out_fields if not f.startswith("_")] + ["live", "posted", "min_years", "comp", "check_note"]
     for r in rows:
         r.update(live="", posted="", min_years="", comp="", check_note="")
-        if r.get("_ats") in ATS_LIST + ["workday", "workable", "bamboohr"]:
+        if r.get("_ats") in set(ATS_LIST + ["workday", "workable", "bamboohr"]):
             ok, jobs = res.get((r["_ats"], r["_slug"]), (False, []))
             if not ok:
                 r["check_note"] = "board not readable"
