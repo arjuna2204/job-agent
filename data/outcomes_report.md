@@ -2,11 +2,11 @@
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 234 | 8 | 52 | 174 | 3% |
-| GTM / sales | 67 | 6 | 22 | 39 | 9% |
+| All | 241 | 9 | 53 | 179 | 4% |
+| GTM / sales | 67 | 6 | 23 | 38 | 9% |
 | Product | 3 | 0 | 0 | 3 | 0% |
-| Finance / strategy / valuation | 27 | 0 | 5 | 22 | 0% |
-| Other analyst / associate | 57 | 2 | 13 | 42 | 4% |
+| Finance / strategy / valuation | 28 | 0 | 5 | 23 | 0% |
+| Other analyst / associate | 63 | 3 | 13 | 47 | 5% |
 | Other | 80 | 0 | 12 | 68 | 0% |
 
 ## Positive replies
@@ -32,9 +32,13 @@
 - 2026-12-14: **AllianceBernstein** — Private Wealth Associate-SD (interview)
 - 2026-12-15: **LangChain** — Sales Development Representative (SF) (interview)
 - 2026-12-16: **Solar Landscape** — Funding Analyst (interview)
+- 2026-12-17: **Veeva** — Associate Consultant - Agentic CRM Implementation (Entry-Level) (assessment)
 
 ## Recent rejections
 
+- 2026-12-17: Clera — Founding Sales Representative (Remote) (rejected)
+- 2026-12-17: Profound — GTM Associate (rejected)
+- 2026-12-17: Ramp — Partner Development Representative | Advisory and Services (rejected)
 - 2026-12-17: Warp — Partner Development Representative, Accounting (rejected)
 - 2026-12-16: Hexmodal — Sales Development Representative (rejected)
 - 2026-12-16: Boulevard — Sales Development Representative (rejected)
@@ -47,8 +51,5 @@
 - 2026-12-10: Krea — AI Growth Specialist (BDR) (rejected)
 - 2026-12-10: Tracksuit — Sales Development Representative (rejected)
 - 2026-12-08: Brown Brothers Harriman — (not stated) (rejected)
-- 2026-12-08: Virtu Financial — Business Development Analyst (rejected)
-- 2026-12-07: DESRI — Analyst, Investment & Acquisitions (Summer/Fall 2027) (rejected)
-- 2026-12-07: American Express — Analyst, U.S. Third Party Partners (TPP) Pricing (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
