@@ -592,6 +592,22 @@ def min_years_required(text):
     return best
 
 
+_INSURERS = None
+INVEST_ROLE_RE = re.compile(r"invest|portfolio|asset management|fixed income|private (credit|equity|markets)|credit research|capital markets|alternatives", re.I)
+
+
+def is_insurer(job):
+    """Companies added to the watchlist as insurers (source 'insurance'). Arjun only wants their investment roles."""
+    global _INSURERS
+    if _INSURERS is None:
+        try:
+            _INSURERS = {x.lower() for r in load_watchlist() if r.get("source") == "insurance"
+                         for x in (r.get("company", ""), r.get("slug", "")) if x}
+        except Exception:
+            _INSURERS = set()
+    return (job.get("company") or "").lower() in _INSURERS or (job.get("slug") or "").lower() in _INSURERS
+
+
 def evaluate(job, cfg):
     title = job["title"].lower()
     inc = _has_any(title, cfg.get("title_include", []))
@@ -603,6 +619,8 @@ def evaluate(job, cfg):
                 and not _has_any(title, excepts.get(t, []))), None)
     if exc:
         return 0, f"title excluded ({exc})"
+    if is_insurer(job) and not INVEST_ROLE_RE.search(title):
+        return 0, "insurance company: investment roles only"
     loc = (job.get("location") or "").lower()
     loc_hit = None
     foreign = _has_any(loc, cfg.get("location_exclude", []))
