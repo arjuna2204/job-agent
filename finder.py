@@ -944,8 +944,8 @@ def screen_and_add(slugs, source, cfg, limit):
     save_watchlist(rows)
     close_inactive(con, [(r["company"], r["ats"], r["slug"]) for r in rows
                          if r["ats"] and r["slug"] and r["status"] not in ("paused", "not_found")])
-    n = export_csv(con, DATA / "open_matches.csv", "match=1 AND open=1 AND status!='skip'")
-    print(f"Added {added} companies with matching roles. {n} open matches total -> data/open_matches.csv")
+    # don't rewrite open_matches.csv here: one-off runs start with an empty database and would wipe it
+    print(f"Added {added} companies with matching roles.")
 
 
 def any_general_role(jobs, cfg):

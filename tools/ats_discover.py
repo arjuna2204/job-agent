@@ -15,6 +15,7 @@ for ats in ("workable", "bamboohr"):
     else:
         slugs = {x for x in finder.commoncrawl_slugs(max_pages=25, ats_filter=[ats], n_indexes=3) if x[0] == ats}
         finder.DATA.mkdir(exist_ok=True)
-        cache.write_text("\n".join(sorted(s for _, s in slugs)))
+        if len(slugs) >= 50:  # only keep a list from a crawl that actually worked
+            cache.write_text("\n".join(sorted(s for _, s in slugs)))
     print(f"{ats} boards: {len(slugs)}")
     finder.screen_and_add(slugs, ats, cfg, limit=700)
