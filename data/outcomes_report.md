@@ -1,12 +1,12 @@
-# Job search outcomes (updated 2026-12-18)
+# Job search outcomes (updated 2026-12-19)
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 243 | 9 | 54 | 180 | 4% |
-| GTM / sales | 67 | 6 | 23 | 38 | 9% |
+| All | 246 | 9 | 55 | 182 | 4% |
+| GTM / sales | 69 | 6 | 23 | 40 | 9% |
 | Product | 3 | 0 | 0 | 3 | 0% |
 | Finance / strategy / valuation | 28 | 0 | 6 | 22 | 0% |
-| Other analyst / associate | 65 | 3 | 13 | 49 | 5% |
+| Other analyst / associate | 66 | 3 | 14 | 49 | 5% |
 | Other | 80 | 0 | 12 | 68 | 0% |
 
 ## Positive replies
@@ -36,6 +36,8 @@
 
 ## Recent rejections
 
+- 2026-12-19: Reachdesk — Client Success Associate (rejected)
+- 2026-12-18: LangChain — Sales Development Representative (SF) (rejected)
 - 2026-12-18: Ally — Lender Finance - Structured Credit Analyst (rejected)
 - 2026-12-17: Clera — Founding Sales Representative (Remote) (rejected)
 - 2026-12-17: Profound — GTM Associate (rejected)
@@ -49,7 +51,5 @@
 - 2026-12-11: Noto — Account Executive, Winback (rejected)
 - 2026-12-11: Clipboard — FP&A Analyst (rejected)
 - 2026-12-11: RTX — Project Analyst (rejected)
-- 2026-12-10: Krea — AI Growth Specialist (BDR) (rejected)
-- 2026-12-10: Tracksuit — Sales Development Representative (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
