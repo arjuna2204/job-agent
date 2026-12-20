@@ -1,13 +1,13 @@
-# Job search outcomes (updated 2026-12-19)
+# Job search outcomes (updated 2026-12-20)
 
 | Role type | Applied | Positive (interview/assessment/recruiter) | Rejected | No reply yet | Positive rate |
 |---|---|---|---|---|---|
-| All | 246 | 9 | 55 | 182 | 4% |
+| All | 246 | 9 | 56 | 181 | 4% |
 | GTM / sales | 69 | 6 | 23 | 40 | 9% |
 | Product | 3 | 0 | 0 | 3 | 0% |
 | Finance / strategy / valuation | 28 | 0 | 6 | 22 | 0% |
 | Other analyst / associate | 66 | 3 | 14 | 49 | 5% |
-| Other | 80 | 0 | 12 | 68 | 0% |
+| Other | 80 | 0 | 13 | 67 | 0% |
 
 ## Positive replies
 
@@ -36,6 +36,7 @@
 
 ## Recent rejections
 
+- 2026-12-20: Travelers — Development Underwriter - Professional Indemnity (R-53534) (rejected)
 - 2026-12-19: Reachdesk — Client Success Associate (rejected)
 - 2026-12-18: LangChain — Sales Development Representative (SF) (rejected)
 - 2026-12-18: Ally — Lender Finance - Structured Credit Analyst (rejected)
@@ -50,6 +51,5 @@
 - 2026-12-14: Method Security — Finance Operations (rejected)
 - 2026-12-11: Noto — Account Executive, Winback (rejected)
 - 2026-12-11: Clipboard — FP&A Analyst (rejected)
-- 2026-12-11: RTX — Project Analyst (rejected)
 
 _2 replies are for applications not in applied.csv (applied before tracking started)._
