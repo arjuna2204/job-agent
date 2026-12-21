@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue Agent · Phrase-accurate hot cues for Rekordbox</title>
+<meta name="description" content="Cue Agent finds the sections of every song and fills Rekordbox pads A to H with labeled hot cues on 8-bar phrase lines. Free, never sold.">
+<meta property="og:title" content="Cue Agent">
+<meta property="og:description" content="Every track, cued on the phrase. Free for Rekordbox DJs.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#FAF8F4;--card:#FFFFFF;--ink:#0B1F3A;--body:#3E4A5C;--muted:#667085;--line:#E6E1D8;--navy:#0B1F3A;--accent:#0E7C66;--accent-bg:#E6F2EE;--sand:#F1ECE3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground)}
+a{color:var(--ink)}a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #0E7C66;outline-offset:2px}
+@keyframes up{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.up{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.up{animation:none}}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--muted)}
+.copy{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #4A6584;background:transparent;color:#FFFFFF;font:600 13px 'Hanken Grotesk',sans-serif;cursor:pointer}
+@media (max-width:640px){h1{font-size:44px!important}h2{font-size:34px!important}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Hanken Grotesk', sans-serif; color: var(--body); background: var(--ground); width: 100%; font-size: 17px; line-height: 1.6">
+
+<header style="background: var(--ground); border-bottom: 1px solid var(--line)">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between">
+<a href="/" style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); letter-spacing: -0.01em; text-decoration: none"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 6px; background: var(--navy); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 14px">C</span>Cue Agent</a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="#how" class="hide-sm" style="text-decoration: none">How it works</a>
+<a href="#results" class="hide-sm" style="text-decoration: none">Results</a>
+<a href="#install" class="hide-sm" style="text-decoration: none">Install</a>
+<a href="/cueagent/cue-agent.zip" download style="display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; background: var(--navy); color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none">Download free</a>
+</div>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px">
+<span class="up" style="align-self: flex-start; padding: 6px 14px; background: var(--sand); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink)">For Rekordbox DJs · Free, never sold</span>
+<h1 class="up" style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); animation-delay: .08s">Every track, cued on the phrase.</h1>
+<p class="up" style="margin: 0; font-size: 19px; color: var(--body); max-width: 540px; animation-delay: .16s">Cue Agent finds the intro, verses, choruses, builds and drops of every song in a playlist and fills pads A to H with labeled, color-coded hot cues on 8-bar phrase lines. You review them and import them yourself.</p>
+<div class="up" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; animation-delay: .24s">
+<a href="/cueagent/cue-agent.zip" download style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--navy); color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none">Download for Mac</a>
+<a href="#how" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border: 1px solid #C9C2B5; color: var(--ink); border-radius: 999px; font-weight: 600; text-decoration: none">See how it works</a>
+</div>
+<span class="up" style="font-size: 14px; color: var(--muted); animation-delay: .3s">Runs on your own computer. Never touches tracks you've already cued.</span>
+</div>
+
+<div class="up" style="flex: 1 1 460px; animation-delay: .2s">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(11,31,58,0.10); overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; padding: 18px 22px; border-bottom: 1px solid var(--line)">
+<span style="font-weight: 600; color: var(--ink)">Hotspot</span>
+<span style="font-size: 14px; color: var(--muted)">122 BPM · cued by Cue Agent</span>
+</div>
+<div style="padding: 18px 22px 8px"><svg viewBox="0 0 560 150" role="img" aria-label="Hotspot energy timeline with hot cues A to H on its sections" style="width:100%;height:auto;display:block"><rect x="16.4" y="34" width="56.1" height="98" fill="#28E214" opacity=".13"/><rect x="72.6" y="34" width="49.9" height="98" fill="#B4BE04" opacity=".13"/><rect x="122.5" y="34" width="49.9" height="98" fill="#E62828" opacity=".13"/><rect x="172.4" y="34" width="49.9" height="98" fill="#E62828" opacity=".13"/><rect x="222.3" y="34" width="49.9" height="98" fill="#E62828" opacity=".13"/><rect x="272.2" y="34" width="49.9" height="98" fill="#E62828" opacity=".13"/><rect x="322.1" y="34" width="49.9" height="98" fill="#B4BE04" opacity=".13"/><rect x="372.0" y="34" width="49.9" height="98" fill="#E62828" opacity=".13"/><rect x="421.9" y="34" width="49.9" height="98" fill="#305AFF" opacity=".13"/><rect x="471.8" y="34" width="56.2" height="98" fill="#E0641B" opacity=".13"/><path d="M16.4,132 L16.4,74.3 L22.7,58.8 L28.9,55.0 L35.2,56.7 L41.4,61.8 L47.6,56.2 L53.9,61.6 L60.1,54.6 L66.4,61.6 L72.6,49.2 L78.8,51.7 L85.1,49.1 L91.3,51.0 L97.5,48.7 L103.8,49.9 L110.0,49.2 L116.2,49.2 L122.5,45.7 L128.7,45.6 L135.0,46.4 L141.2,46.4 L147.4,45.0 L153.7,44.9 L159.9,44.9 L166.2,45.2 L172.4,45.6 L178.6,46.1 L184.9,46.3 L191.1,47.0 L197.4,44.9 L203.6,44.9 L209.8,45.4 L216.1,45.4 L222.3,46.6 L228.5,45.7 L234.8,45.2 L241.0,45.9 L247.2,45.2 L253.5,45.2 L259.7,44.9 L266.0,45.0 L272.2,45.6 L278.4,45.2 L284.7,45.7 L290.9,45.7 L297.2,45.0 L303.4,45.0 L309.7,46.1 L315.9,45.4 L322.1,54.6 L328.4,53.2 L334.6,54.3 L340.8,51.7 L347.1,54.6 L353.3,55.0 L359.5,57.1 L365.8,51.7 L372.0,45.4 L378.3,44.7 L384.5,45.2 L390.7,46.1 L397.0,44.0 L403.2,45.7 L409.4,44.9 L415.7,46.1 L421.9,44.9 L428.2,45.7 L434.4,44.9 L440.7,45.9 L446.9,44.2 L453.1,45.2 L459.4,45.4 L465.6,47.3 L471.8,52.4 L478.1,53.2 L484.3,55.2 L490.6,57.8 L496.8,61.1 L503.0,64.7 L509.3,67.9 L515.5,74.8 L521.7,86.3 L528.0,99.4 L534.2,114.7 L540.4,132.0 L540.4,132 Z" fill="#0B1F3A" opacity=".08"/><polyline fill="none" stroke="#0B1F3A" stroke-width="1.5" points="16.4,74.3 22.7,58.8 28.9,55.0 35.2,56.7 41.4,61.8 47.6,56.2 53.9,61.6 60.1,54.6 66.4,61.6 72.6,49.2 78.8,51.7 85.1,49.1 91.3,51.0 97.5,48.7 103.8,49.9 110.0,49.2 116.2,49.2 122.5,45.7 128.7,45.6 135.0,46.4 141.2,46.4 147.4,45.0 153.7,44.9 159.9,44.9 166.2,45.2 172.4,45.6 178.6,46.1 184.9,46.3 191.1,47.0 197.4,44.9 203.6,44.9 209.8,45.4 216.1,45.4 222.3,46.6 228.5,45.7 234.8,45.2 241.0,45.9 247.2,45.2 253.5,45.2 259.7,44.9 266.0,45.0 272.2,45.6 278.4,45.2 284.7,45.7 290.9,45.7 297.2,45.0 303.4,45.0 309.7,46.1 315.9,45.4 322.1,54.6 328.4,53.2 334.6,54.3 340.8,51.7 347.1,54.6 353.3,55.0 359.5,57.1 365.8,51.7 372.0,45.4 378.3,44.7 384.5,45.2 390.7,46.1 397.0,44.0 403.2,45.7 409.4,44.9 415.7,46.1 421.9,44.9 428.2,45.7 434.4,44.9 440.7,45.9 446.9,44.2 453.1,45.2 459.4,45.4 465.6,47.3 471.8,52.4 478.1,53.2 484.3,55.2 490.6,57.8 496.8,61.1 503.0,64.7 509.3,67.9 515.5,74.8 521.7,86.3 528.0,99.4 534.2,114.7 540.4,132.0"/><line x1="16.4" x2="16.4" y1="24" y2="132" stroke="#28E214" stroke-width="2"/><rect x="7.4" y="6" width="18" height="18" rx="4" fill="#28E214"/><text x="16.4" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">A</text><line x1="72.6" x2="72.6" y1="24" y2="132" stroke="#B4BE04" stroke-width="2"/><rect x="63.6" y="6" width="18" height="18" rx="4" fill="#B4BE04"/><text x="72.6" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">B</text><line x1="122.5" x2="122.5" y1="24" y2="132" stroke="#E62828" stroke-width="2"/><rect x="113.5" y="6" width="18" height="18" rx="4" fill="#E62828"/><text x="122.5" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">C</text><line x1="222.3" x2="222.3" y1="24" y2="132" stroke="#E62828" stroke-width="2"/><rect x="213.3" y="6" width="18" height="18" rx="4" fill="#E62828"/><text x="222.3" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">D</text><line x1="322.1" x2="322.1" y1="24" y2="132" stroke="#B4BE04" stroke-width="2"/><rect x="313.1" y="6" width="18" height="18" rx="4" fill="#B4BE04"/><text x="322.1" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">E</text><line x1="372.0" x2="372.0" y1="24" y2="132" stroke="#E62828" stroke-width="2"/><rect x="363.0" y="6" width="18" height="18" rx="4" fill="#E62828"/><text x="372.0" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">F</text><line x1="421.9" x2="421.9" y1="24" y2="132" stroke="#305AFF" stroke-width="2"/><rect x="412.9" y="6" width="18" height="18" rx="4" fill="#305AFF"/><text x="421.9" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">G</text><line x1="471.8" x2="471.8" y1="24" y2="132" stroke="#E0641B" stroke-width="2"/><rect x="462.8" y="6" width="18" height="18" rx="4" fill="#E0641B"/><text x="471.8" y="19" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">H</text><line x1="16" x2="544" y1="132" y2="132" stroke="#E6E1D8"/><text x="16" y="146" font-size="11" fill="#667085">0:00</text><text x="544" y="146" font-size="11" fill="#667085" text-anchor="end">2:46</text></svg></div>
+<div style="padding: 8px 22px 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div style="border-radius: 10px; padding: 10px 10px 9px; background: #28E214; color: #0B1F3A; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">A</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Start</span></div><div style="border-radius: 10px; padding: 10px 10px 9px; background: #B4BE04; color: #0B1F3A; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">B</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Pre-chorus 1</span></div><div style="border-radius: 10px; padding: 10px 10px 9px; background: #E62828; color: #FFFFFF; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">C</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Drop 1</span></div><div style="border-radius: 10px; padding: 10px 10px 9px; background: #E62828; color: #FFFFFF; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">D</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Drop 1 b</span></div><div style="border-radius: 10px; padding: 10px 10px 9px; background: #B4BE04; color: #0B1F3A; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">E</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Build 1</span></div><div style="border-radius: 10px; padding: 10px 10px 9px; background: #E62828; color: #FFFFFF; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">F</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Drop 2</span></div><div style="border-radius: 10px; padding: 10px 10px 9px; background: #305AFF; color: #FFFFFF; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">G</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Verse 1</span></div><div style="border-radius: 10px; padding: 10px 10px 9px; background: #E0641B; color: #FFFFFF; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between"><span style="font-weight: 700; font-size: 15px">H</span><span style="font-size: 12.5px; font-weight: 600; line-height: 1.2">Outro</span></div></div>
+<div style="padding: 0 22px 18px; font-size: 13px; color: var(--muted)">A 0:00 · B 0:17 · C 0:33 · D 1:05 · E 1:36 · F 1:52 · G 2:08 · H 2:23</div>
+</div>
+</div>
+</section>
+
+<section id="how" style="background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; line-height: 1.1; color: var(--ink)">Five steps from playlist to pads</h2>
+<p style="margin: 0; font-size: 18px">Most dance and pop music changes section every 8 or 16 bars. Cue Agent uses that rule to turn "find the chorus somewhere in four minutes" into a choice between a few dozen phrase lines.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<div style="flex: 1 1 200px; background: var(--sand); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: var(--accent)">01 · Read</div><div style="font-weight: 600; font-size: 17px; color: var(--ink)">Use your beat grid</div><div style="font-size: 14px; line-height: 1.5">Reads the bars Rekordbox already found for each track, read-only.</div></div>
+<div style="flex: 1 1 200px; background: var(--sand); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: var(--accent)">02 · Listen</div><div style="font-weight: 600; font-size: 17px; color: var(--ink)">Find the sections</div><div style="font-size: 14px; line-height: 1.5">Tracks energy, bass, drums, melody and what repeats, bar by bar.</div></div>
+<div style="flex: 1 1 200px; background: var(--sand); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: var(--accent)">03 · Snap</div><div style="font-weight: 600; font-size: 17px; color: var(--ink)">Land on the phrase</div><div style="font-size: 14px; line-height: 1.5">Every cue lands on an 8- or 16-bar line, so mixes stay in phrase.</div></div>
+<div style="flex: 1 1 200px; background: var(--sand); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: var(--accent)">04 · Label</div><div style="font-weight: 600; font-size: 17px; color: var(--ink)">Fill pads A to H</div><div style="font-size: 14px; line-height: 1.5">Pad A is the song's real start; the rest are named and color-coded by section.</div></div>
+<div style="flex: 1 1 200px; background: var(--sand); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: var(--accent)">05 · Review</div><div style="font-weight: 600; font-size: 17px; color: var(--ink)">You import it</div><div style="font-size: 14px; line-height: 1.5">It saves an XML file. Nothing changes in Rekordbox until you import it.</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="font-size: 14px; color: var(--muted); margin-right: 6px">Pad colors</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><i style="width: 12px; height: 12px; border-radius: 3px; background: #28E214"></i>Intro, start</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><i style="width: 12px; height: 12px; border-radius: 3px; background: #305AFF"></i>Verse</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><i style="width: 12px; height: 12px; border-radius: 3px; background: #B4BE04"></i>Build, pre-chorus</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><i style="width: 12px; height: 12px; border-radius: 3px; background: #E62828"></i>Chorus, drop</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><i style="width: 12px; height: 12px; border-radius: 3px; background: #50B4FF"></i>Breakdown</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><i style="width: 12px; height: 12px; border-radius: 3px; background: #AA72FF"></i>Bridge</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px"><i style="width: 12px; height: 12px; border-radius: 3px; background: #E0641B"></i>Outro</span>
+</div>
+</div>
+</section>
+
+<section id="results" style="background: var(--navy); color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 800px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8FD3C1">Tested on a real gig playlist</p>
+<h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; line-height: 1.1">Timing is close to solved. Naming sections is where it's still learning.</h2>
+<p style="margin: 0; font-size: 18px; color: #B9C4D3">I ran it on 46 songs from a rooftop engagement party playlist, from house and baile funk to bossa nova and soul, then corrected the first four pads on 11 songs by hand and taught it from my fixes.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 2px solid #2A4566">
+<div style="padding: 20px 20px 0 0"><div style="font-family: 'Newsreader', serif; font-size: 52px; line-height: 1">367</div><div style="font-size: 15px; color: #B9C4D3; margin-top: 6px">hot cues placed across 46 songs</div></div>
+<div style="padding: 20px 20px 0 0"><div style="font-family: 'Newsreader', serif; font-size: 52px; line-height: 1; color: #8FD3C1">87%</div><div style="font-size: 15px; color: #B9C4D3; margin-top: 6px">of cues land exactly on an 8-bar phrase line</div></div>
+<div style="padding: 20px 20px 0 0"><div style="font-family: 'Newsreader', serif; font-size: 52px; line-height: 1">11 of 11</div><div style="font-size: 15px; color: #B9C4D3; margin-top: 6px">start cues matched mine after learning from my fixes, up from 10</div></div>
+<div style="padding: 20px 20px 0 0"><div style="font-family: 'Newsreader', serif; font-size: 52px; line-height: 1">38 of 44</div><div style="font-size: 15px; color: #B9C4D3; margin-top: 6px">of my corrected cues within 2 bars of Cue Agent's</div></div>
+</div>
+<div style="background: #FFFFFF; color: var(--body); border-radius: 16px; padding: 8px 8px 4px; overflow-x: auto">
+<table>
+<thead><tr><th>What my corrections taught it</th><th>The evidence</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td style="color: var(--ink); font-weight: 600">Pad A goes where melody or vocals arrive</td><td>In a baile funk track I skipped 8 bars of drums with no melody. In Sweet Disposition and Jubel I kept the quiet, melodic intro.</td><td><span style="padding: 3px 10px; border-radius: 999px; background: var(--accent-bg); color: #0B5A4A; font-size: 13px; font-weight: 600; white-space: nowrap">Built in</span></td></tr>
+<tr><td style="color: var(--ink); font-weight: 600">Loud doesn't mean the start</td><td>A "first loud bar" rule moved pad A the wrong way on 3 songs.</td><td><span style="padding: 3px 10px; border-radius: 999px; background: var(--accent-bg); color: #0B5A4A; font-size: 13px; font-weight: 600; white-space: nowrap">Replaced</span></td></tr>
+<tr><td style="color: var(--ink); font-weight: 600">Sections often start a beat or two early</td><td>Vocal pickups before the bar line in four songs.</td><td><span style="padding: 3px 10px; border-radius: 999px; background: var(--sand); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap">Testing</span></td></tr>
+<tr><td style="color: var(--ink); font-weight: 600">In soul and pop, sections follow the vocal</td><td>Redbone, Sunday Morning and Stand By Me shift 2 or 4 bars off the 8-bar grid.</td><td><span style="padding: 3px 10px; border-radius: 999px; background: var(--sand); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap">Next: vocal detection</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; color: #8FA0B8; max-width: 800px">Measured on the same songs the rules learned from, so expect somewhat lower accuracy on new music. Strongest on house, EDM and structured pop; weakest on jazz and slow soul.</p>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; line-height: 1.1; color: var(--ink)">Run it your way</h2>
+<p style="margin: 0; font-size: 18px">Every DJ gets the same choice: analyze on your own computer, or in the cloud. Either way, cues are written into Rekordbox on your machine, and only when you import them.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 360px; background: var(--card); border: 2px solid var(--accent); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline"><h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 28px; color: var(--ink)">On my computer</h3><span style="padding: 3px 10px; border-radius: 999px; background: var(--accent-bg); color: #0B5A4A; font-size: 13px; font-weight: 600">Available now</span></div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+<li>Your music never leaves your computer</li>
+<li>Works offline, at the venue or on a flight</li>
+<li>About 10 seconds a song on a recent Mac</li>
+</ul>
+<a href="#install" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: var(--navy); color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none">Install it</a>
+</div>
+<div style="flex: 1 1 360px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline"><h3 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 28px; color: var(--ink)">In the cloud</h3><span style="padding: 3px 10px; border-radius: 999px; background: var(--sand); color: var(--ink); font-size: 13px; font-weight: 600">In development</span></div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+<li>Fast on any computer, including older laptops</li>
+<li>Songs upload for analysis and are deleted right after</li>
+<li>Your laptop only needs to stay on while songs upload</li>
+</ul>
+<span style="font-size: 14px; color: var(--muted)">Coming in a later release, still free.</span>
+</div>
+</div>
+</section>
+
+<section id="install" style="background: var(--navy); color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; line-height: 1.1">Up and running in about 5 minutes</h2>
+<p style="margin: 0; color: #B9C4D3">You need a Mac with Rekordbox and Python 3.10 or newer. Analyze your tracks in Rekordbox first so Cue Agent can use their beat grids.</p>
+<a href="/cueagent/cue-agent.zip" download style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: #8FD3C1; color: var(--navy); border-radius: 999px; font-weight: 600; text-decoration: none">Download cue-agent.zip</a>
+<span style="font-size: 13px; color: #8FA0B8">MIT licensed. Not affiliated with AlphaTheta or Pioneer DJ.</span>
+</div>
+<div style="flex: 2 1 520px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 600; font-size: 17px">1. Unzip it, open Terminal in the folder, and install</span>
+<div style="display: flex; gap: 10px; align-items: center; background: #132B4A; border: 1px solid #2A4566; border-radius: 12px; padding: 12px 14px"><pre style="margin: 0; flex: 1; font-size: 14px; color: #E6EDF5" id="c1">pip3 install -r requirements.txt</pre><button class="copy" data-copy="c1">Copy</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 600; font-size: 17px">2. Cue a playlist</span>
+<div style="display: flex; gap: 10px; align-items: center; background: #132B4A; border: 1px solid #2A4566; border-radius: 12px; padding: 12px 14px"><pre style="margin: 0; flex: 1; font-size: 14px; color: #E6EDF5" id="c2">python3 cue_agent.py "Your Playlist Name"</pre><button class="copy" data-copy="c2">Copy</button></div>
+<span style="font-size: 14px; color: #B9C4D3">Run <code>python3 cue_agent.py --list</code> to see your playlists. Tracks you've already cued are skipped.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 600; font-size: 17px">3. Import the file it saves to your Desktop</span>
+<span style="color: #B9C4D3">In Rekordbox, turn on <b style="color: #FFFFFF">rekordbox xml</b> under Preferences &gt; View &gt; Layout, then pick the file under Preferences &gt; Advanced &gt; Database &gt; Imported Library. Open the playlist under rekordbox xml in the sidebar, select the tracks and choose <b style="color: #FFFFFF">Import To Collection</b>.</span></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 40px; color: var(--ink)">What's next</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="border-top: 3px solid var(--accent); padding-top: 14px"><div style="font-size: 13px; font-weight: 600; color: var(--accent)">Done</div><div style="font-weight: 600; color: var(--ink)">Prove it on a real library</div><div style="font-size: 15px">46-song test, hand-corrected answer key, start rule learned from fixes.</div></div>
+<div style="border-top: 3px solid var(--ink); padding-top: 14px"><div style="font-size: 13px; font-weight: 600; color: var(--ink)">Now</div><div style="font-weight: 600; color: var(--ink)">Better section names</div><div style="font-size: 15px">An AI section model plus vocal detection, to catch choruses and vocal-led sections.</div></div>
+<div style="border-top: 3px solid var(--line); padding-top: 14px"><div style="font-size: 13px; font-weight: 600; color: var(--muted)">Next</div><div style="font-weight: 600; color: var(--ink)">One-click write-back</div><div style="font-size: 15px">Save cues straight into Rekordbox, with a backup first and one-click restore.</div></div>
+<div style="border-top: 3px solid var(--line); padding-top: 14px"><div style="font-size: 13px; font-weight: 600; color: var(--muted)">Later</div><div style="font-weight: 600; color: var(--ink)">A real app</div><div style="font-size: 15px">A review screen with waveforms, your own pad presets, automatic cueing of new tracks, and the cloud option.</div></div>
+</div>
+</section>
+
+<section id="faq" style="background: var(--card); border-top: 1px solid var(--line)">
+<div style="max-width: 860px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column">
+<h2 style="margin: 0 0 24px; font-family: 'Newsreader', serif; font-weight: 400; font-size: 40px; color: var(--ink)">Questions</h2>
+<div style="border-top: 1px solid var(--line); padding: 22px 0"><div style="font-weight: 600; color: var(--ink); font-size: 18px">Will it overwrite the cues I've set?</div><div style="margin-top: 6px">No. Tracks that already have hot cues are skipped unless you ask otherwise, and nothing changes until you import the file.</div></div>
+<div style="border-top: 1px solid var(--line); padding: 22px 0"><div style="font-weight: 600; color: var(--ink); font-size: 18px">Does it change my Rekordbox library?</div><div style="margin-top: 6px">It only reads it. Cues reach Rekordbox through its own XML import, which you run yourself.</div></div>
+<div style="border-top: 1px solid var(--line); padding: 22px 0"><div style="font-weight: 600; color: var(--ink); font-size: 18px">Does it work with Serato?</div><div style="margin-top: 6px">Not yet. Cue Agent is built for Rekordbox only for now.</div></div>
+<div style="border-top: 1px solid var(--line); padding: 22px 0"><div style="font-weight: 600; color: var(--ink); font-size: 18px">What does it cost?</div><div style="margin-top: 6px">Nothing, ever. It's free and open source, and it will never be sold.</div></div>
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0"><div style="font-weight: 600; color: var(--ink); font-size: 18px">Who built it?</div><div style="margin-top: 6px">Arjun Agarwal, who DJs as DJ Joons and built it to prep his own gigs faster. <a href="https://www.linkedin.com/in/arjun-agarwal22/">Connect on LinkedIn</a></div></div>
+</div>
+</section>
+
+<section style="background: var(--sand)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; max-width: 640px; font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; line-height: 1.1; color: var(--ink)">Spend gig prep on the set, not the cue points.</h2>
+<a href="/cueagent/cue-agent.zip" download style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; background: var(--navy); color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none">Download free</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: var(--muted)">
+<span>© Cue Agent · Rekordbox is a trademark of AlphaTheta</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="/" style="text-decoration: none; color: var(--muted)">Arjun Agarwal</a><a href="https://www.linkedin.com/in/arjun-agarwal22/" style="text-decoration: none; color: var(--muted)">LinkedIn</a></div>
+</div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)}));
+</script>
+</body>
+</html>
