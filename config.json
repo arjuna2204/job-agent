@@ -524,7 +524,12 @@
           "santa monica",
           "san jose",
           "irvine",
-          "san diego",
+          "san diego"
+        ]
+      },
+      {
+        "points": 0,
+        "terms": [
           "washington, dc",
           "washington dc",
           "washington, d.c.",
