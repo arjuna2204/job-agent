@@ -34,7 +34,7 @@ ROLE_WORDS = re.compile(r"\b(analyst|associate|intern|internship|summer|fellow|c
 def fetch(url, timeout=15):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": finder.UA, "Accept": "text/html"})
-        with urllib.request.urlopen(req, timeout=timeout, context=finder.SSL_CTX) as r:
+        with finder.host_lock(url), urllib.request.urlopen(req, timeout=timeout, context=finder.SSL_CTX) as r:
             if "html" not in (r.headers.get("Content-Type") or "html"):
                 return None, None
             return r.geturl(), r.read(600_000).decode("utf-8", "ignore")

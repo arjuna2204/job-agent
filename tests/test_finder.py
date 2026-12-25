@@ -5,7 +5,10 @@ import json
 import re
 import sqlite3
 import sys
+import threading
+import time
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest import mock
 
@@ -41,6 +44,36 @@ class TestHttp(unittest.TestCase):
             self.assertEqual(api.post("/q", {}), (200, {"b": 2}))
         get.assert_called_once_with("https://x.test/p")
         post.assert_called_once_with("https://x.test/q", {})
+
+
+class TestOneRequestPerSite(unittest.TestCase):
+    def test_no_site_ever_gets_two_requests_at_once(self):
+        active, peak, overall, guard = {}, {}, [0], threading.Lock()
+
+        class Slow(FakeResponse):
+            def __exit__(self, *exc):
+                with guard:
+                    active[self.host] -= 1
+                return super().__exit__(*exc)
+
+        def urlopen(req, **_):
+            host = urllib.parse.urlsplit(req.full_url).netloc
+            with guard:
+                active[host] = active.get(host, 0) + 1
+                peak[host] = max(peak.get(host, 0), active[host])
+                overall[0] = max(overall[0], sum(active.values()))
+            time.sleep(0.005)
+            r = Slow(b"[]" if "lever" in host else b'{"jobs": []}')
+            r.host = host
+            return r
+
+        boards = [(f"c{i}", ats, f"s{i}") for i in range(10) for ats in ("greenhouse", "ashby", "lever")]
+        with mock.patch("urllib.request.urlopen", side_effect=urlopen):
+            self.assertTrue(all(ok for ok, _ in finder.fetch_boards(boards, {"workers": 8})))
+            with finder.ThreadPoolExecutor(6) as ex:  # the way `detect` calls it
+                list(ex.map(lambda b: finder.fetch_board(b[1], b[2], b[0]), boards))
+        self.assertEqual(set(peak.values()), {1})
+        self.assertGreater(overall[0], 1)  # different sites do overlap
 
 
 class TestFilters(unittest.TestCase):

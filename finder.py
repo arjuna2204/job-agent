@@ -30,6 +30,7 @@ import re
 import sqlite3
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -74,7 +75,23 @@ def _body(r):
     return raw.decode("utf-8", errors="replace")
 
 
+_host_locks = {}
+_host_locks_guard = threading.Lock()
+
+
+def host_lock(url):
+    """One lock per website, so a site never gets two of our requests at the same time."""
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    with _host_locks_guard:
+        return _host_locks.setdefault(host, threading.Lock())
+
+
 def http_get_json(url, headers=None, timeout=20, retries=2):
+    with host_lock(url):  # held through retries too, so a site asking us to slow down gets a real pause
+        return _http_get_json(url, headers, timeout, retries)
+
+
+def _http_get_json(url, headers, timeout, retries):
     """Return (status_code, parsed_json_or_None). status 0 = network error."""
     hdrs = {"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"}
     hdrs.update(headers or {})
@@ -238,7 +255,7 @@ def http_post_json(url, payload, timeout=30):
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Content-Type": "application/json",
                                                           "Accept": "application/json", "Accept-Encoding": "gzip"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+        with host_lock(url), urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
             return r.status, json.loads(_body(r))
     except urllib.error.HTTPError as e:
         return e.code, None
@@ -259,9 +276,10 @@ class KeepAlive:
             hdrs["Content-Type"] = "application/json"
         if self.con is None:
             self.con = http.client.HTTPSConnection(self.host, timeout=self.timeout, context=SSL_CTX)
-        self.con.request(method, path, body=body, headers=hdrs)
-        with self.con.getresponse() as r:
-            return r.status, _body(r)
+        with host_lock(f"https://{self.host}"):
+            self.con.request(method, path, body=body, headers=hdrs)
+            with self.con.getresponse() as r:
+                return r.status, _body(r)
 
     def get(self, path):
         try:
@@ -885,14 +903,17 @@ def export_csv(con, path, where, params=()):
 
 
 def fetch_boards(boards, cfg):
-    """Fetch (company, ats, slug) boards side by side; results come back in the same order.
-    Workday sites need up to ~100 calls each but are separate hosts, so they get their own, larger
-    pool: they no longer hold up the quick boards, and each site still sees one request at a time."""
-    with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 8))) as quick, \
-            ThreadPoolExecutor(max_workers=int(cfg.get("workday_workers", 24))) as slow:
-        jobs = [(slow if ats == "workday" else quick).submit(fetch_board, ats, slug, company)
-                for company, ats, slug in boards]
+    """Fetch (company, ats, slug) boards; results come back in the same order.
+    Each job-board service has its own queue and gets one request after another. The queues run side by
+    side. Every Workday company has its own website, so up to `workers` of those are read at once."""
+    queues = {ats: ThreadPoolExecutor(max_workers=int(cfg.get("workers", 8)) if ats == "workday" else 1)
+              for ats in {b[1] for b in boards}}
+    try:
+        jobs = [queues[ats].submit(fetch_board, ats, slug, company) for company, ats, slug in boards]
         return [j.result() for j in jobs]
+    finally:
+        for q in queues.values():
+            q.shutdown()
 
 
 def poll_boards(con, cfg, boards, label="watchlist"):
