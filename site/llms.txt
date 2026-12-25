@@ -1,0 +1,22 @@
+# Arjun Agarwal
+
+> Arjun Agarwal builds tools that find customers, read markets and handle the busywork. Each one started as a real problem in sales, markets, music or a job search.
+
+## Projects
+
+- [Pipeline Scout](https://iamarjunagarwal.com/gtm): Live. Reads public buying signals (SEC Form D fundraises, hiring on the team that buys, new finance leaders), ranks the companies most likely to buy now with a 100-point fit-and-timing score, and drafts outreach where every claim links to its source. Python, GitHub Actions, JavaScript, Claude API, SEC EDGAR, Vercel. Code: https://github.com/arjuna2204/gtm-agent
+- [Earnings Intel](https://iamarjunagarwal.com/earningsintel): In development, live beta. Reads SEC filings and earnings calls, shows what changed between any two quarters with a source for every claim, and does analyst math (adjusted earnings, peer benchmarks, DCF with bull/base/bear cases). Refreshes nightly. Next.js, Python, Supabase, Claude API, GitHub Actions, SEC EDGAR. Code: https://github.com/arjuna2204/earnings-intel
+- [Job Agent](https://iamarjunagarwal.com/jobagent): Job-search pipeline. Reads the public job boards of 200+ companies daily, filters to matching entry-level finance, fintech and GTM roles, ranks them and tracks outcomes. Free and open source; runs locally. Python, SQLite, REST APIs, GitHub Actions. Code: https://github.com/arjuna2204/jobagent
+- AptMatch: Winner of the GW AI Case Competition. A platform universities license to help students find affordable off-campus housing, with a machine-learning recommender and a linked chatbot and map. Announcement: https://www.linkedin.com/feed/update/urn:li:activity:7465069858917859329/
+- Rekordbox Auto Hot Cue: Finds the sections of each song in a Rekordbox playlist and sets labeled hot cues on them. For DJs. Prototype in testing; not available to download yet.
+- AI Interview Coach: In progress. Mock interviews for finance and analytics roles: one AI asks the questions, a separate one grades each answer, and rewrites use only facts the candidate has given. Code: https://github.com/arjuna2204/interview-coach
+
+## About
+
+Background and DJ Joons: https://iamarjunagarwal.com/about
+
+## Contact
+
+- Email: Arjuna2204@gmail.com
+- LinkedIn: https://www.linkedin.com/in/arjun-agarwal22/
+- GitHub: https://github.com/arjuna2204

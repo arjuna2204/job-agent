@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iamarjunagarwal.com/sitemap.xml

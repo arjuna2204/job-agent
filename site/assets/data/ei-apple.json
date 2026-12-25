@@ -1,0 +1,105 @@
+{
+ "source": "Topics from an Earnings Intel comparison. On 2026-12-26 every quote was checked against the published call transcripts (Six Colors), and airtime labels come from the tool's corrected sentence-level count run on those transcripts.",
+ "company": "Apple Inc.",
+ "ticker": "AAPL",
+ "a": "Q4 FY25",
+ "b": "Q4 FY26",
+ "topics": [
+  {
+   "label": "Memory costs and gross margin",
+   "change": "expanded",
+   "earlier": {
+    "quote": "we’re seeing a slight tailwind on memory and storage prices",
+    "speaker": "Kevan Parekh",
+    "role": "cfo",
+    "section": "qa"
+   },
+   "later": {
+    "quote": "we expect even higher memory costs, partly offset by a few factors.",
+    "speaker": "John Ternus",
+    "role": "ceo",
+    "section": "qa"
+   }
+  },
+  {
+   "label": "Siri AI and Apple Intelligence",
+   "change": "expanded",
+   "earlier": {
+    "quote": "With Apple Intelligence, we’ve introduced dozens of new features that are powerful, intuitive, private and deeply integrated",
+    "speaker": "Tim Cook",
+    "role": "ceo",
+    "section": "prepared"
+   },
+   "later": {
+    "quote": "we’re incredibly excited to launch Siri AI alongside the latest generation of Apple Intelligence features.",
+    "speaker": "John Ternus",
+    "role": "ceo",
+    "section": "qa"
+   }
+  },
+  {
+   "label": "Services growth",
+   "change": "expanded",
+   "earlier": {
+    "quote": "Services achieved an all-time revenue record of $28.8 billion, growing 15% from a year ago.",
+    "speaker": "Tim Cook",
+    "role": "ceo",
+    "section": "prepared"
+   },
+   "later": {
+    "quote": "Services revenue set an all-time record of $31.6 billion, up 10% year-over-year",
+    "speaker": "Kevan Parekh",
+    "role": "cfo",
+    "section": "prepared"
+   }
+  },
+  {
+   "label": "Supply constraints",
+   "change": "steady",
+   "earlier": {
+    "quote": "we’re constrained today on several models of the iPhone 17.",
+    "speaker": "Tim Cook",
+    "role": "ceo",
+    "section": "qa"
+   },
+   "later": {
+    "quote": "iPhone Duo is constrained as of today.",
+    "speaker": "Sabih Khan",
+    "role": "other_exec",
+    "section": "qa"
+   }
+  },
+  {
+   "label": "China performance",
+   "change": "steady",
+   "earlier": {
+    "quote": "We do believe that we’ll return to growth in Q1",
+    "speaker": "Tim Cook",
+    "role": "ceo",
+    "section": "qa"
+   },
+   "later": {
+    "quote": "Greater China was up 28% for the full year.",
+    "speaker": "John Ternus",
+    "role": "ceo",
+    "section": "qa"
+   }
+  },
+  {
+   "label": "Enterprise and education",
+   "change": "steady",
+   "earlier": {
+    "quote": "we are seeing an adoption of Apple products accelerate across industries",
+    "speaker": "Kevan Parekh",
+    "role": "cfo",
+    "section": "prepared"
+   },
+   "later": {
+    "quote": "we recently secured our biggest education deal ever for Mac with the Department of Education in the Philippines.",
+    "speaker": "John Ternus",
+    "role": "ceo",
+    "section": "prepared"
+   }
+  }
+ ]
+}

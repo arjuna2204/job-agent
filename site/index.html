@@ -3,208 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arjun Agarwal · Things I build</title>
-<meta name="description" content="Tools Arjun Agarwal has built: Pipeline Scout, Earnings Intel and Job Agent.">
+<title>Arjun Agarwal · Tools that find customers, read markets and handle the busywork</title>
+<meta name="description" content="Tools Arjun Agarwal has built: Pipeline Scout, Earnings Intel, AptMatch, Job Agent, Rekordbox Auto Hot Cue and AI Interview Coach.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Arjun Agarwal">
 <meta property="og:description" content="I build tools that find customers, read markets and handle the busywork.">
+<meta property="og:image" content="https://iamarjunagarwal.com/assets/img/og-d.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arjun Agarwal: I build tools that find customers, read markets and handle the busywork.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iamarjunagarwal.com/assets/img/og-d.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<script>document.documentElement.className+=' js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#FAF8F4}
-a{color:#0B1F3A}a:hover{color:#0E7C66}
-:focus-visible{outline:3px solid #0E7C66;outline-offset:2px}
-article{transition:transform .2s ease,box-shadow .2s ease}
-@media (hover:hover){article:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(11,31,58,.08)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}article{transition:none}article:hover{transform:none}}
-@media (max-width:640px){h1{font-size:40px!important}h2{font-size:32px!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/base.css?v=25">
+<link rel="stylesheet" href="/assets/css/d.css?v=25">
 </head>
 <body>
-<div style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #3E4A5C; background: #FAF8F4; width: 100%">
+<a class="skip" href="#main">Skip to content</a>
 
-<header style="border-bottom: 1px solid #E6E1D8; background: #FAF8F4">
-<nav style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
-<a href="#top" style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 22px; text-decoration: none; color: #0B1F3A">Arjun Agarwal</a>
-<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 500">
-<a href="#projects" style="text-decoration: none">Projects</a>
-<a href="https://github.com/arjuna2204" style="text-decoration: none">GitHub</a>
-<a href="#contact" style="text-decoration: none">Contact</a>
-</div>
+<header class="top">
+<div class="wrap mono">
+<a href="/">arjun agarwal</a>
+<nav aria-label="Main" data-pill-nav>
+<a href="#work" data-cue-link>work</a>
+<a href="/about">about</a>
+<a href="#contact" data-cue-link>contact</a>
 </nav>
+</div>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E7C66">Builder · Go-to-market · Finance</p>
-<h1 style="margin: 0; font-family: 'Newsreader', serif; font-size: 60px; line-height: 1.05; font-weight: 400; letter-spacing: -0.015em; color: #0B1F3A">I build tools that find customers, read markets and handle the busywork.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3E4A5C; max-width: 640px">Here's what I've been making. Most of it is live and free to use.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<a href="#projects" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #0B1F3A; color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none">See what I've built</a>
-<a href="/gtm" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1.5px solid #0B1F3A; color: #0B1F3A; border-radius: 999px; font-weight: 600; text-decoration: none">Try Pipeline Scout</a>
+<main id="main">
+<section class="hero wrap" aria-labelledby="hero-h">
+<p class="name disp" aria-hidden="true" data-flap>Arjun Agarwal</p>
+
+<h1 id="hero-h" class="tagline"><span class="sr-only">Arjun Agarwal. </span>I build tools that <em>find customers</em>, <em>read markets</em> and <em>handle the busywork.</em></h1>
+<p class="sub">Each one started as a problem I actually had, in sales, in markets, in music or in my own job search. Most are live and free to use.</p>
+<div class="ctas">
+<a class="pill ink" href="#work">See my work</a>
+<a class="pill ghost" href="#contact">Get in touch</a>
 </div>
-</div>
-<div style="flex: 1 1 300px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px"><div style="font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; color: #0B1F3A">3</div><div style="font-size: 13px; color: #667085; margin-top: 4px">tools I built that run every day</div></div>
-<div style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px"><div style="font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; color: #0B1F3A">1st</div><div style="font-size: 13px; color: #667085; margin-top: 4px">of 8 teams, GW AI Case Competition</div></div>
-<div style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px"><div style="font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; color: #0B1F3A">200+</div><div style="font-size: 13px; color: #667085; margin-top: 4px">company job boards Job Agent reads daily</div></div>
-<div style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px"><div style="font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; color: #0B1F3A">$50K+</div><div style="font-size: 13px; color: #667085; margin-top: 4px">DJ Joons revenue, every gig booked myself</div></div>
-</div>
+<a class="live mono" href="/gtm" data-lp-rank="1"><span class="dot" aria-hidden="true"></span><span>pipeline scout's top pick: <b data-lp-name>Finch Legal</b> · <b data-lp-score>79</b>/100 · scored <span data-lp-date>Dec 14, 2026</span></span></a>
 </section>
 
-<section id="projects" style="background: #0B1F3A; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8FD3C1">Featured project · Live · Sales prospecting</p>
-<h2 style="margin: 0; font-family: 'Newsreader', serif; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -0.015em;">Pipeline Scout: find companies that need your product this week</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #B9C4D3; max-width: 760px">Companies announce when they're about to buy: a new fundraise, a new finance leader, a burst of hiring on the team that buys. Pipeline Scout reads those public signals every morning, ranks the companies most likely to buy now, and drafts outreach where every claim links to its source.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">01 · Collect</div><div style="font-weight: 600; font-size: 17px">Read the signals</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">SEC Form D filings, public job boards and finance-leader news, every morning.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">02 · Describe</div><div style="font-weight: 600; font-size: 17px">Set the target</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">You say what you sell, who buys it, company size and region.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">03 · Score</div><div style="font-weight: 600; font-size: 17px">Rank accounts</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">A 100-point fit-and-timing score, with a reason for every point.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">04 · Write</div><div style="font-weight: 600; font-size: 17px">Draft outreach</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">Claude writes a brief and a 3-email sequence for any account.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">05 · Check</div><div style="font-weight: 600; font-size: 17px">Prove every claim</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">Any sentence without a stored source is deleted before you see it.</div></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 2 1 420px; background: #FFFFFF; color: #3E4A5C; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #0E7C66">Top account on Dec 16, 2026 · spend management</div>
-<div style="font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; line-height: 1.35; color: #0B1F3A">Bicycle Health raised $24M and is hiring a Controller and a senior financial planning analyst. Score: 85/100.</div>
-</div>
-<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8FD3C1">Built with</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">Python</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">GitHub Actions</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">JavaScript</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">Claude API</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">SEC EDGAR</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">Vercel</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<a href="/gtm" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600">Try it →</a>
-<a href="https://github.com/arjuna2204/gtm-agent" style="display: inline-flex; align-items: center; min-height: 44px; color: #8FD3C1; font-weight: 600">View on GitHub →</a>
-</div>
-</div>
-</div>
-</div>
-</section>
 
-<section id="earnings-intel" style="background: #FFFFFF; border-bottom: 1px solid #E6E1D8">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E7C66">Featured project · <span style="color: #8A5A12">In development, live beta</span></p>
-<h2 style="margin: 0; font-family: 'Newsreader', serif; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -0.015em; color: #0B1F3A">Earnings Intel</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3E4A5C; max-width: 760px">Finance sites show you the numbers. Earnings Intel explains what changed. It reads a company's SEC filings and earnings calls, compares any two quarters side by side, and does the analyst math that usually sits behind a paywall.</p>
+<section class="index wrap" id="work" aria-labelledby="work-h">
+<div class="sec-h"><h2 id="work-h" class="disp">work</h2><span class="mono">06 builds</span></div>
+<div class="tabs mono" role="tablist" aria-label="Work by type" data-tabs hidden>
+<button type="button" role="tab" id="tab-professional" aria-controls="professional" aria-selected="true">professional <span>03</span></button>
+<button type="button" role="tab" id="tab-music" aria-controls="music" aria-selected="false" tabindex="-1">music <span>01</span></button>
+<button type="button" role="tab" id="tab-personal" aria-controls="personal" aria-selected="false" tabindex="-1">personal <span>02</span></button>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
-<div style="flex: 1 1 220px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #0E7C66">01 · Read</div><div style="font-weight: 600; font-size: 17px; color: #0B1F3A">Pull the filings</div><div style="font-size: 14px; line-height: 1.5; color: #3E4A5C">10-Ks, 10-Qs and earnings calls come straight from SEC EDGAR, not a data reseller.</div></div>
-<div style="flex: 1 1 220px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #0E7C66">02 · Compare</div><div style="font-weight: 600; font-size: 17px; color: #0B1F3A">Find what changed</div><div style="font-size: 14px; line-height: 1.5; color: #3E4A5C">AI flags new risks, shifts in guidance and tone between any two quarters, with a source for every claim.</div></div>
-<div style="flex: 1 1 220px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #0E7C66">03 · Value</div><div style="font-weight: 600; font-size: 17px; color: #0B1F3A">Do the analyst math</div><div style="font-size: 14px; line-height: 1.5; color: #3E4A5C">Adjusted earnings, peer benchmarks and a DCF with bull, base and bear cases, exportable to Excel.</div></div>
-<div style="flex: 1 1 220px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #0E7C66">04 · Refresh</div><div style="font-weight: 600; font-size: 17px; color: #0B1F3A">Update every day</div><div style="font-size: 14px; line-height: 1.5; color: #3E4A5C">An automated pipeline runs nightly and keeps AI costs under a $10-a-month budget.</div></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 2 1 420px; background: #0B1F3A; color: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8FD3C1">Best used for</div>
-<div style="font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; line-height: 1.35">Reading a report the day it drops, checking a stock before you buy, and building the numbers behind a pitch.</div>
-</div>
-<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #0E7C66">Built with</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="padding: 6px 12px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 999px; font-size: 14px">Next.js</span>
-<span style="padding: 6px 12px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 999px; font-size: 14px">Python</span>
-<span style="padding: 6px 12px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 999px; font-size: 14px">Supabase</span>
-<span style="padding: 6px 12px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 999px; font-size: 14px">Claude API</span>
-<span style="padding: 6px 12px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 999px; font-size: 14px">GitHub Actions</span>
-<span style="padding: 6px 12px; background: #F1ECE3; border: 1px solid #E6E1D8; border-radius: 999px; font-size: 14px">SEC EDGAR</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; align-items: center">
-<a href="/earningsintel" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #0B1F3A; color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none">See the project →</a>
-<a href="https://github.com/arjuna2204/earnings-intel" style="display: inline-flex; align-items: center; min-height: 44px; color: #0E7C66; font-weight: 600">View on GitHub →</a>
-</div>
-</div>
-</div>
-</div>
-</section>
 
-<section id="job-agent" style="background: #0B1F3A; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8FD3C1">Featured project · Job search automation</p>
-<h2 style="margin: 0; font-family: 'Newsreader', serif; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -0.015em;">Job Agent: job-market intelligence pipeline</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #B9C4D3; max-width: 760px">I treated my own job search like a sales pipeline. This system finds companies hiring for entry-level finance, fintech and GTM roles, filters out roles I don't qualify for, ranks the rest, and tracks every outcome, so I spend my time on the applications worth sending.</p>
+<div class="panel" id="professional" role="tabpanel" aria-labelledby="tab-professional" tabindex="-1">
+<p class="panel-label mono">professional · tools for sales and markets</p>
+<div class="deck" data-deck>
+<div class="deck-stage">
+<article class="ditem" id="ps" data-i="0" aria-labelledby="ps-h">
+<div class="dcopy">
+<span class="mono n">01 / 03</span>
+<h3 id="ps-h" class="t disp">Pipeline Scout</h3>
+<span class="status" style="--c:#DDF7E6"><span class="dot" aria-hidden="true"></span>Live · sales prospecting</span>
+<p class="d">Find companies that need your product this week.</p>
+<ul class="facts">
+<li><span class="k">problem</span><span>Companies announce when they're about to buy: a new fundraise, a new finance leader, a burst of hiring on the team that buys.</span></li>
+<li><span class="k">how</span><span>It collects those public signals, scores which companies are most likely to buy now, and drafts outreach where every claim links to its source.</span></li>
+<li><span class="k">result</span><span>Its latest run ranked <span data-lp-ranked>431</span> of the <span data-lp-count>656</span> companies it tracks. <span class="pf-not">The top five are shown with it here.</span><span class="pf-only">Every one of them is on the card: point at or tap a square for its name and score.</span></span></li>
+</ul>
+<ul class="chips" aria-label="Stack"><li>Python</li><li>GitHub Actions</li><li>JavaScript</li><li>Claude API</li><li>SEC EDGAR</li><li>Vercel</li></ul>
+<div class="go"><a href="/gtm">Try it →</a><a href="https://github.com/arjuna2204/gtm-agent">GitHub →</a></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">01 · Discover</div><div style="font-weight: 600; font-size: 17px">Find companies</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">Public web-crawl data and job-alert emails surface startups and small firms before they make the news.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">02 · Collect</div><div style="font-weight: 600; font-size: 17px">Pull postings</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">Reads public job-board APIs (Greenhouse, Ashby, Lever, Workday and more) for 200+ companies.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">03 · Filter</div><div style="font-weight: 600; font-size: 17px">Qualify roles</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">Rules on title, seniority, years required, location and posting age cut the noise.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">04 · Prioritize</div><div style="font-weight: 600; font-size: 17px">Rank a shortlist</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">Ranks by fit, location and posting age; every application gets a human review before it goes out.</div></div>
-<div style="flex: 1 1 180px; background: #132B4A; border: 1px solid #2A4566; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 600; color: #8FD3C1">05 · Measure</div><div style="font-weight: 600; font-size: 17px">Track outcomes</div><div style="font-size: 14px; line-height: 1.5; color: #B9C4D3">Logs applications, prevents duplicates and reports weekly response and interview rates.</div></div>
+<div class="dcard" role="group" aria-label="Pipeline Scout: latest top five">
+<span class="chrome"><i></i><i></i><i></i><a class="mono" href="/gtm">iamarjunagarwal.com/gtm ↗</a></span>
+<div class="face" data-ps-field>
+<p class="cap"><span class="pf-cap-top">latest top five</span><span class="pf-cap-all">all <span data-lp-ranked>431</span> ranked companies</span> · scored <span data-lp-date>Dec 14, 2026</span></p>
+<div class="pf" hidden>
+<div class="pf-chips mono" role="group" aria-label="Show companies by score">
+<button type="button" data-band="all" aria-pressed="true">all</button>
+<button type="button" data-band="70" aria-pressed="false"><i style="--c:#3A57F5"></i>70+</button>
+<button type="button" data-band="60" aria-pressed="false"><i style="--c:#8DA2FA"></i>60s</button>
+<button type="button" data-band="50" aria-pressed="false"><i style="--c:#C9D8FF"></i>50s</button>
+<button type="button" data-band="0" aria-pressed="false"><i style="--c:#E2E2DA"></i>under 50</button>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 2 1 420px; background: #FFFFFF; color: #3E4A5C; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #0E7C66">What the data showed</div>
-<div style="font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; line-height: 1.35; color: #0B1F3A">Tracking every outcome showed which applications were getting responses, so I built a separate resume for go-to-market roles.</div>
+<canvas aria-hidden="true"></canvas>
+<p class="pf-read mono"><span data-pf-read>#1 Finch Legal · 79/100</span><span class="pf-count"><b data-pf-count>431</b> shown</span></p>
 </div>
-<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8FD3C1">Built with</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">Python</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">SQLite</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">REST APIs</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">GitHub Actions</span>
-<span style="padding: 6px 12px; border: 1px solid #4A6584; border-radius: 999px; font-size: 14px">Claude Code</span>
+<div class="bars" data-reveal>
+<span data-lp-rank="1" style="display:contents"><span data-lp-name>Finch Legal</span><span class="track"><span class="bar-fill" data-lp-bar style="--w:79%"></span></span><span class="score" data-lp-score>79</span></span>
+<span data-lp-rank="2" style="display:contents"><span data-lp-name>Deepgram</span><span class="track"><span class="bar-fill" data-lp-bar style="--w:78%"></span></span><span class="score" data-lp-score>78</span></span>
+<span data-lp-rank="3" style="display:contents"><span data-lp-name>Kura Oncology</span><span class="track"><span class="bar-fill" data-lp-bar style="--w:74%"></span></span><span class="score" data-lp-score>74</span></span>
+<span data-lp-rank="4" style="display:contents"><span data-lp-name>Ansa Biotechnologies</span><span class="track"><span class="bar-fill" data-lp-bar style="--w:72%"></span></span><span class="score" data-lp-score>72</span></span>
+<span data-lp-rank="5" style="display:contents"><span data-lp-name>Cura</span><span class="track"><span class="bar-fill" data-lp-bar style="--w:71%"></span></span><span class="score" data-lp-score>71</span></span>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<a href="/jobagent" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600">See the project →</a>
-<a href="https://github.com/arjuna2204/jobagent" style="display: inline-flex; align-items: center; min-height: 44px; color: #8FD3C1; font-weight: 600">View on GitHub →</a>
+<ol class="steps" aria-label="How a pick gets made">
+<li data-reveal>Collect SEC Form D filings, job boards and finance-leader news.</li>
+<li data-reveal>You describe what you sell and who buys it.</li>
+<li data-reveal>Score fit and timing out of 100, with a reason for every point.</li>
+<li data-reveal>Claude writes a brief and a 3-email sequence.</li>
+<li data-reveal>Any sentence without a stored source is deleted.</li>
+</ol>
 </div>
+<span class="shade" aria-hidden="true"></span>
 </div>
-</div>
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-family: 'Newsreader', serif; font-size: 40px; font-weight: 400; letter-spacing: -0.015em; color: #0B1F3A">More projects</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<article style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600; color: #0E7C66">Business · $50K+ revenue</div>
-<h3 style="margin: 0; font-family: 'Newsreader', serif; font-size: 26px; font-weight: 400; color: #0B1F3A">DJ Joons</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4A5C">A DJ business I built and sell myself: finding venues, pitching managers, following up and booking every gig, from DC bars and clubs to private events.</p>
-<div style="font-size: 13px; color: #667085">Sales · Business building</div>
 </article>
-<article style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600; color: #0E7C66">1st place · GW AI Case Competition</div>
-<h3 style="margin: 0; font-family: 'Newsreader', serif; font-size: 26px; font-weight: 400; color: #0B1F3A">AptMatch</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4A5C">A B2B platform universities license to help students find affordable off-campus housing. I built the ML recommender, chatbot and map that rank listings, trained on historical and synthetic data.</p>
-<div style="font-size: 13px; color: #667085">Python · Machine learning</div>
+<article class="ditem" id="ei" data-i="1" aria-labelledby="ei-h">
+<div class="dcopy">
+<span class="mono n">02 / 03</span>
+<h3 id="ei-h" class="t disp">Earnings Intel</h3>
+<span class="status" style="--c:var(--sage)">◐ Live beta · refreshes nightly</span>
+<p class="d">Finance sites show you the numbers. This explains what changed.</p>
+<ul class="facts">
+<li><span class="k">problem</span><span>The filings already say what changed. Most people never read them.</span></li>
+<li><span class="k">how</span><span>It reads a company's SEC filings and earnings calls, compares any two quarters side by side, and does the analyst math that usually sits behind a paywall, for under $10 a month in AI costs.</span></li>
+<li><span class="k">best for</span><span>Reading a report the day it drops, checking a stock before you buy, and building the numbers behind a pitch.</span></li>
+</ul>
+<ul class="chips" aria-label="Stack"><li>Next.js</li><li>Python</li><li>Supabase</li><li>Claude API</li><li>GitHub Actions</li><li>SEC EDGAR</li></ul>
+<div class="go"><a href="/earningsintel">See the project →</a><a href="https://github.com/arjuna2204/earnings-intel">GitHub →</a></div>
+</div>
+<div class="dcard" role="group" aria-label="Earnings Intel: try it">
+<span class="chrome"><i></i><i></i><i></i><a class="mono" href="/earningsintel">iamarjunagarwal.com/earningsintel ↗</a></span>
+<div class="face">
+<p class="cap">try it · Apple's earnings call, a year apart</p>
+<div data-ei data-ei-state="b">
+<div class="toggle" role="group" aria-label="Quarter">
+<button type="button" data-ei-q="a" aria-pressed="false">Q4 FY25</button>
+<button type="button" data-ei-q="b" aria-pressed="true">Q4 FY26</button>
+</div>
+<ul class="ei-list" data-ei-list aria-live="polite">
+<li class="ei-row" data-change="expanded"><span class="ei-label">Memory costs and gross margin</span><span class="ei-stamp">More airtime</span></li>
+<li class="ei-row" data-change="expanded"><span class="ei-label">Siri AI and Apple Intelligence</span><span class="ei-stamp">More airtime</span></li>
+<li class="ei-row" data-change="expanded"><span class="ei-label">Services growth</span><span class="ei-stamp">More airtime</span></li>
+<li class="ei-row" data-change="steady"><span class="ei-label">Supply constraints</span><span class="ei-stamp">Steady</span></li>
+<li class="ei-row" data-change="steady"><span class="ei-label">China performance</span><span class="ei-stamp">Steady</span></li>
+<li class="ei-row" data-change="steady"><span class="ei-label">Enterprise and education</span><span class="ei-stamp">Steady</span></li>
+</ul>
+<div class="ei-quote">
+<span class="mono" data-ei-feature>Memory costs and gross margin</span>
+<q data-ei-quote>we expect even higher memory costs, partly offset by a few factors.</q>
+<span class="who" data-ei-who>John Ternus · analyst Q&amp;A · Q4 FY26 call</span>
+</div>
+</div>
+</div>
+<span class="shade" aria-hidden="true"></span>
+</div>
 </article>
-<article style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600; color: #0E7C66">Winner · NCB innovation challenge</div>
-<h3 style="margin: 0; font-family: 'Newsreader', serif; font-size: 26px; font-weight: 400; color: #0B1F3A">AI Knowledge Assistant</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4A5C">Pitched an AI assistant to pull scattered process documentation into one place at National Cooperative Bank. Won the bank-wide challenge; now working with cross-functional teams on implementation.</p>
-<div style="font-size: 13px; color: #667085">Strategy · AI adoption</div>
+<article class="ditem" id="aptmatch" data-i="5" aria-labelledby="apt-h">
+<div class="dcopy">
+<span class="mono n">03 / 03</span>
+<h3 id="apt-h" class="t disp">AptMatch</h3>
+<span class="status" style="--c:#FFD3C9">Winner · GW AI Case Competition</span>
+<p class="d">A platform universities license to help students find affordable off-campus housing.</p>
+<ul class="facts">
+<li><span class="k">how</span><span>A machine-learning model recommends apartments, and students explore them through a linked chatbot and map.</span></li>
+</ul>
+<ul class="chips" aria-label="Stack"><li>Python</li><li>Machine learning</li></ul>
+<div class="go"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7465069858917859329/">See the win on LinkedIn →</a></div>
+</div>
+<div class="dcard" role="group" aria-label="AptMatch: what's inside">
+<span class="chrome"><i></i><i></i><i></i><span class="mono">aptmatch · GW AI Case Competition</span></span>
+<div class="face apt">
+<p class="cap">what's inside</p>
+<ol class="steps" aria-label="What's inside AptMatch">
+<li><span><b>ML recommender.</b></span></li>
+<li><span><b>Chatbot.</b></span></li>
+<li><span><b>Map.</b></span></li>
+</ol>
+</div>
+<span class="shade" aria-hidden="true"></span>
+</div>
 </article>
 </div>
+</div>
+</div>
+
+<div class="panel" id="music" role="tabpanel" aria-labelledby="tab-music" tabindex="-1">
+<p class="panel-label mono">music · tools for DJs, more to come</p>
+<div class="deck-stage">
+<article class="ditem solo" id="hotcue" data-i="3" aria-labelledby="hotcue-h">
+<div class="dcopy">
+<span class="mono n">01 / 01</span>
+<h3 id="hotcue-h" class="t disp">Rekordbox Auto Hot Cue</h3>
+<span class="status" style="--c:#FFD3C9">For DJs · prototype in testing</span>
+<p class="d">Finds the sections of each song in a Rekordbox playlist and sets labeled hot cues on them, so you spend less time prepping and more time mixing.</p>
+<ol class="steps" aria-label="How it works">
+<li><span>It reads a playlist's beat grids and listens to the audio.</span></li>
+<li><span>It finds sections such as the intro, verse, chorus, drop and outro.</span></li>
+<li><span>It places up to eight named, colored hot cues per track.</span></li>
+<li><span>You check the cues, then import them into Rekordbox.</span></li>
+</ol>
+<p class="d">Not available to download yet.</p>
+</div>
+<div class="dcard dark" role="group" aria-label="Rekordbox Auto Hot Cue">
+<span class="chrome"><i></i><i></i><i></i><span class="mono">rekordbox · hot cues A B C</span></span>
+<div class="face">
+<svg class="wave big" viewBox="0 0 180 90" aria-hidden="true"><rect x="0.6" y="39.1" width="2.5" height="11.8" rx="1" fill="#3A57F5"/><rect x="0.6" y="41.7" width="2.5" height="6.5" rx="1" fill="#B9D2FF"/><rect x="4.5" y="39.7" width="2.5" height="10.5" rx="1" fill="#3A57F5"/><rect x="4.5" y="42.1" width="2.5" height="5.8" rx="1" fill="#B9D2FF"/><rect x="8.4" y="37.8" width="2.5" height="14.3" rx="1" fill="#3A57F5"/><rect x="8.4" y="41.1" width="2.5" height="7.9" rx="1" fill="#B9D2FF"/><rect x="12.3" y="40.0" width="2.5" height="9.9" rx="1" fill="#3A57F5"/><rect x="12.3" y="42.3" width="2.5" height="5.4" rx="1" fill="#B9D2FF"/><rect x="16.3" y="38.3" width="2.5" height="13.4" rx="1" fill="#3A57F5"/><rect x="16.3" y="41.3" width="2.5" height="7.4" rx="1" fill="#B9D2FF"/><rect x="20.2" y="38.9" width="2.5" height="12.1" rx="1" fill="#3A57F5"/><rect x="20.2" y="41.7" width="2.5" height="6.7" rx="1" fill="#B9D2FF"/><rect x="24.1" y="40.1" width="2.5" height="9.8" rx="1" fill="#3A57F5"/><rect x="24.1" y="42.3" width="2.5" height="5.4" rx="1" fill="#B9D2FF"/><rect x="28.0" y="38.4" width="2.5" height="13.2" rx="1" fill="#3A57F5"/><rect x="28.0" y="41.4" width="2.5" height="7.3" rx="1" fill="#B9D2FF"/><rect x="31.9" y="40.2" width="2.5" height="9.6" rx="1" fill="#3A57F5"/><rect x="31.9" y="42.3" width="2.5" height="5.3" rx="1" fill="#B9D2FF"/><rect x="35.8" y="31.1" width="2.5" height="27.9" rx="1" fill="#3A57F5"/><rect x="35.8" y="37.3" width="2.5" height="15.3" rx="1" fill="#B9D2FF"/><rect x="39.7" y="34.1" width="2.5" height="21.7" rx="1" fill="#3A57F5"/><rect x="39.7" y="39.0" width="2.5" height="12.0" rx="1" fill="#B9D2FF"/><rect x="43.6" y="34.0" width="2.5" height="22.1" rx="1" fill="#3A57F5"/><rect x="43.6" y="38.9" width="2.5" height="12.2" rx="1" fill="#B9D2FF"/><rect x="47.6" y="31.1" width="2.5" height="27.7" rx="1" fill="#3A57F5"/><rect x="47.6" y="37.4" width="2.5" height="15.2" rx="1" fill="#B9D2FF"/><rect x="51.5" y="27.8" width="2.5" height="34.5" rx="1" fill="#3A57F5"/><rect x="51.5" y="35.5" width="2.5" height="19.0" rx="1" fill="#B9D2FF"/><rect x="55.4" y="33.7" width="2.5" height="22.7" rx="1" fill="#3A57F5"/><rect x="55.4" y="38.8" width="2.5" height="12.5" rx="1" fill="#B9D2FF"/><rect x="59.3" y="32.8" width="2.5" height="24.3" rx="1" fill="#3A57F5"/><rect x="59.3" y="38.3" width="2.5" height="13.4" rx="1" fill="#B9D2FF"/><rect x="63.2" y="29.4" width="2.5" height="31.1" rx="1" fill="#3A57F5"/><rect x="63.2" y="36.4" width="2.5" height="17.1" rx="1" fill="#B9D2FF"/><rect x="67.1" y="26.7" width="2.5" height="36.5" rx="1" fill="#3A57F5"/><rect x="67.1" y="35.0" width="2.5" height="20.1" rx="1" fill="#B9D2FF"/><rect x="71.0" y="17.5" width="2.5" height="55.1" rx="1" fill="#3A57F5"/><rect x="71.0" y="29.9" width="2.5" height="30.3" rx="1" fill="#B9D2FF"/><rect x="74.9" y="20.2" width="2.5" height="49.5" rx="1" fill="#3A57F5"/><rect x="74.9" y="31.4" width="2.5" height="27.2" rx="1" fill="#B9D2FF"/><rect x="78.9" y="11.4" width="2.5" height="67.3" rx="1" fill="#3A57F5"/><rect x="78.9" y="26.5" width="2.5" height="37.0" rx="1" fill="#B9D2FF"/><rect x="82.8" y="25.6" width="2.5" height="38.8" rx="1" fill="#3A57F5"/><rect x="82.8" y="34.3" width="2.5" height="21.4" rx="1" fill="#B9D2FF"/><rect x="86.7" y="13.2" width="2.5" height="63.7" rx="1" fill="#3A57F5"/><rect x="86.7" y="27.5" width="2.5" height="35.0" rx="1" fill="#B9D2FF"/><rect x="90.6" y="21.9" width="2.5" height="46.3" rx="1" fill="#3A57F5"/><rect x="90.6" y="32.3" width="2.5" height="25.4" rx="1" fill="#B9D2FF"/><rect x="94.5" y="24.1" width="2.5" height="41.8" rx="1" fill="#3A57F5"/><rect x="94.5" y="33.5" width="2.5" height="23.0" rx="1" fill="#B9D2FF"/><rect x="98.4" y="24.5" width="2.5" height="41.0" rx="1" fill="#3A57F5"/><rect x="98.4" y="33.7" width="2.5" height="22.6" rx="1" fill="#B9D2FF"/><rect x="102.3" y="21.6" width="2.5" height="46.8" rx="1" fill="#3A57F5"/><rect x="102.3" y="32.1" width="2.5" height="25.8" rx="1" fill="#B9D2FF"/><rect x="106.3" y="13.8" width="2.5" height="62.4" rx="1" fill="#3A57F5"/><rect x="106.3" y="27.8" width="2.5" height="34.3" rx="1" fill="#B9D2FF"/><rect x="110.2" y="23.5" width="2.5" height="42.9" rx="1" fill="#3A57F5"/><rect x="110.2" y="33.2" width="2.5" height="23.6" rx="1" fill="#B9D2FF"/><rect x="114.1" y="17.4" width="2.5" height="55.2" rx="1" fill="#3A57F5"/><rect x="114.1" y="29.8" width="2.5" height="30.4" rx="1" fill="#B9D2FF"/><rect x="118.0" y="16.5" width="2.5" height="57.0" rx="1" fill="#3A57F5"/><rect x="118.0" y="29.3" width="2.5" height="31.3" rx="1" fill="#B9D2FF"/><rect x="121.9" y="20.6" width="2.5" height="48.8" rx="1" fill="#3A57F5"/><rect x="121.9" y="31.6" width="2.5" height="26.8" rx="1" fill="#B9D2FF"/><rect x="125.8" y="17.9" width="2.5" height="54.2" rx="1" fill="#3A57F5"/><rect x="125.8" y="30.1" width="2.5" height="29.8" rx="1" fill="#B9D2FF"/><rect x="129.7" y="36.2" width="2.5" height="17.7" rx="1" fill="#3A57F5"/><rect x="129.7" y="40.1" width="2.5" height="9.7" rx="1" fill="#B9D2FF"/><rect x="133.6" y="36.2" width="2.5" height="17.7" rx="1" fill="#3A57F5"/><rect x="133.6" y="40.1" width="2.5" height="9.7" rx="1" fill="#B9D2FF"/><rect x="137.6" y="35.2" width="2.5" height="19.7" rx="1" fill="#3A57F5"/><rect x="137.6" y="39.6" width="2.5" height="10.8" rx="1" fill="#B9D2FF"/><rect x="141.5" y="31.9" width="2.5" height="26.2" rx="1" fill="#3A57F5"/><rect x="141.5" y="37.8" width="2.5" height="14.4" rx="1" fill="#B9D2FF"/><rect x="145.4" y="33.6" width="2.5" height="22.7" rx="1" fill="#3A57F5"/><rect x="145.4" y="38.8" width="2.5" height="12.5" rx="1" fill="#B9D2FF"/><rect x="149.3" y="34.4" width="2.5" height="21.2" rx="1" fill="#3A57F5"/><rect x="149.3" y="39.2" width="2.5" height="11.6" rx="1" fill="#B9D2FF"/><rect x="153.2" y="32.6" width="2.5" height="24.9" rx="1" fill="#3A57F5"/><rect x="153.2" y="38.2" width="2.5" height="13.7" rx="1" fill="#B9D2FF"/><rect x="157.1" y="23.2" width="2.5" height="43.6" rx="1" fill="#3A57F5"/><rect x="157.1" y="33.0" width="2.5" height="24.0" rx="1" fill="#B9D2FF"/><rect x="161.0" y="25.2" width="2.5" height="39.6" rx="1" fill="#3A57F5"/><rect x="161.0" y="34.1" width="2.5" height="21.8" rx="1" fill="#B9D2FF"/><rect x="164.9" y="18.8" width="2.5" height="52.5" rx="1" fill="#3A57F5"/><rect x="164.9" y="30.6" width="2.5" height="28.8" rx="1" fill="#B9D2FF"/><rect x="168.9" y="20.0" width="2.5" height="50.0" rx="1" fill="#3A57F5"/><rect x="168.9" y="31.3" width="2.5" height="27.5" rx="1" fill="#B9D2FF"/><rect x="172.8" y="25.9" width="2.5" height="38.1" rx="1" fill="#3A57F5"/><rect x="172.8" y="34.5" width="2.5" height="21.0" rx="1" fill="#B9D2FF"/><rect x="176.7" y="21.6" width="2.5" height="46.7" rx="1" fill="#3A57F5"/><rect x="176.7" y="32.1" width="2.5" height="25.7" rx="1" fill="#B9D2FF"/><rect x="32.4" y="4" width="1.2" height="82" fill="#FF6A4D" opacity=".9"/><path d="M32.4 4h9v8h-9z" fill="#FF6A4D"/><text x="34.6" y="10.6" font-size="6.5" font-family="JetBrains Mono,monospace" font-weight="700" fill="#0C0C0D">A</text><rect x="68.4" y="4" width="1.2" height="82" fill="#B9D2FF" opacity=".9"/><path d="M68.4 4h9v8h-9z" fill="#B9D2FF"/><text x="70.6" y="10.6" font-size="6.5" font-family="JetBrains Mono,monospace" font-weight="700" fill="#0C0C0D">B</text><rect x="126.0" y="4" width="1.2" height="82" fill="#F4F1E8" opacity=".9"/><path d="M126.0 4h9v8h-9z" fill="#F4F1E8"/><text x="128.2" y="10.6" font-size="6.5" font-family="JetBrains Mono,monospace" font-weight="700" fill="#0C0C0D">C</text><rect x="99" y="0" width="1.5" height="90" fill="#fff"/></svg>
+</div>
+<span class="shade" aria-hidden="true"></span>
+</div>
+</article>
+</div>
+</div>
+
+<div class="panel" id="personal" role="tabpanel" aria-labelledby="tab-personal" tabindex="-1">
+<p class="panel-label mono">personal · tools that help me day to day</p>
+<div class="deck" data-deck>
+<div class="deck-stage">
+<article class="ditem" id="ja" data-i="2" aria-labelledby="ja-h">
+<div class="dcopy">
+<span class="mono n">01 / 02</span>
+<h3 id="ja-h" class="t disp">Job Agent</h3>
+<span class="status" style="--c:#FFD3C9">In daily use · free and open source</span>
+<p class="d">My job search, run like a sales pipeline.</p>
+<ul class="facts">
+<li><span class="k">problem</span><span>Many of the best entry-level roles are posted on company career pages first, before they're widely circulated.</span></li>
+<li><span class="k">how</span><span>It finds hiring companies, reads their job boards twice a day, filters out roles I don't qualify for, ranks the rest, and tracks every outcome. Anyone can run it free on their own computer.</span></li>
+<li><span class="k">result</span><span>Tracking outcomes showed which applications got responses, so I built a separate resume for go-to-market roles.</span></li>
+</ul>
+<ul class="chips" aria-label="Stack"><li>Python</li><li>SQLite</li><li>REST APIs</li><li>GitHub Actions</li><li>Claude Code</li></ul>
+<div class="go"><a href="/jobagent">See the project →</a><a href="https://github.com/arjuna2204/jobagent">GitHub →</a></div>
+</div>
+<div class="dcard" role="group" aria-label="Job Agent: how it works">
+<span class="chrome"><i></i><i></i><i></i><a class="mono" href="/jobagent">iamarjunagarwal.com/jobagent ↗</a></span>
+<div class="face">
+<p class="cap">how it works · runs on your own computer</p>
+<ol class="steps" aria-label="How Job Agent works">
+<li data-reveal><span><b>Discover.</b> Public web-crawl data and job-alert emails surface startups and small firms.</span></li>
+<li data-reveal><span><b>Collect.</b> Reads public job-board APIs (Greenhouse, Ashby, Lever, Workday and more).</span></li>
+<li data-reveal><span><b>Filter.</b> Rules on title, seniority, years required, location and posting age.</span></li>
+<li data-reveal><span><b>Prioritize.</b> Ranks a shortlist; every application gets a human review.</span></li>
+<li data-reveal><span><b>Measure.</b> Logs applications and reports weekly response and interview rates.</span></li>
+</ol>
+</div>
+<span class="shade" aria-hidden="true"></span>
+</div>
+</article>
+<article class="ditem" id="interview-coach" data-i="4" aria-labelledby="ic-h">
+<div class="dcopy">
+<span class="mono n">02 / 02</span>
+<h3 id="ic-h" class="t disp">AI Interview Coach</h3>
+<span class="status" style="--c:#EEEEE8">◌ In progress</span>
+<p class="d">Mock interviews for finance and analytics roles. One AI asks the questions, a separate one grades each answer, and rewrites use only facts you've given it.</p>
+<div class="go"><a href="https://github.com/arjuna2204/interview-coach">GitHub →</a></div>
+</div>
+<div class="dcard" role="group" aria-label="AI Interview Coach">
+<span class="chrome"><i></i><i></i><i></i><a class="mono" href="https://github.com/arjuna2204/interview-coach">github.com/arjuna2204/interview-coach ↗</a></span>
+<div class="face wip">
+<p class="cap">in progress</p>
+<div><b class="disp">AI Interview Coach</b></div>
+</div>
+<span class="shade" aria-hidden="true"></span>
+</div>
+</article>
+</div>
+</div>
+</div>
 </section>
 
-<footer id="contact" style="background: #0B1F3A; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-family: 'Newsreader', serif; font-size: 40px; font-weight: 400; letter-spacing: -0.015em;">Let's talk.</h2>
-<p style="margin: 0; font-size: 17px; color: #B9C4D3">Open to go-to-market, partnerships and finance roles in New York, San Francisco and other major US cities.</p>
-<p style="margin: 0; font-size: 14px; color: #8FA0B8">Currently at National Cooperative Bank; previously PNC Asset Management. Full background on <a href="https://www.linkedin.com/in/arjun-agarwal22/" style="color: #8FD3C1">LinkedIn</a>.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="mailto:Arjuna2204@gmail.com" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #8FD3C1; color: #0B1F3A; border-radius: 999px; font-weight: 600; text-decoration: none">Email me</a>
-<a href="https://www.linkedin.com/in/arjun-agarwal22/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1.5px solid #8FD3C1; color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none">LinkedIn</a>
-</div>
-</div>
-</footer>
+<section class="contact wrap" id="contact" aria-labelledby="contact-h">
+<h2 id="contact-h" class="disp">Let's talk.</h2>
+<p class="sub">Questions about something here, or want to use one of these tools? Email me.</p>
+<a class="pill ink mail" href="mailto:Arjuna2204@gmail.com">Arjuna2204@gmail.com →</a>
+<div class="soc mono"><a href="https://www.linkedin.com/in/arjun-agarwal22/">LinkedIn</a><a href="https://github.com/arjuna2204">GitHub</a><a href="/about">about me</a><a href="/llms.txt">llms.txt</a></div>
+</section>
+</main>
 
-</div>
+<footer class="foot mono"><div class="wrap"><span>© 2026 arjun agarwal</span><a href="#main">back to top ↑</a></div></footer>
+<script src="/assets/js/home.js?v=25" defer></script>
+<script src="/assets/js/d.js?v=25" defer></script>
+<script src="/assets/js/field.js?v=25" defer></script>
 </body>
 </html>
