@@ -22,18 +22,22 @@ Commands (run from this folder):
 """
 import argparse
 import csv
+import gzip
 import html
+import http.client
 import json
 import re
 import sqlite3
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -63,15 +67,39 @@ def _ssl_context():
 SSL_CTX = _ssl_context()
 
 
+def _body(r):
+    """Response text, un-gzipped if needed. Job boards compress 3-10x, so always ask for gzip."""
+    raw = r.read()
+    if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", errors="replace")
+
+
+_host_locks = {}
+_host_locks_guard = threading.Lock()
+
+
+def host_lock(url):
+    """One lock per website, so a site never gets two of our requests at the same time."""
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    with _host_locks_guard:
+        return _host_locks.setdefault(host, threading.Lock())
+
+
 def http_get_json(url, headers=None, timeout=20, retries=2):
+    with host_lock(url):  # held through retries too, so a site asking us to slow down gets a real pause
+        return _http_get_json(url, headers, timeout, retries)
+
+
+def _http_get_json(url, headers, timeout, retries):
     """Return (status_code, parsed_json_or_None). status 0 = network error."""
-    hdrs = {"User-Agent": UA, "Accept": "application/json"}
+    hdrs = {"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"}
     hdrs.update(headers or {})
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers=hdrs)
             with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-                body = r.read().decode("utf-8", errors="replace")
+                body = _body(r)
                 try:
                     return r.status, json.loads(body)
                 except json.JSONDecodeError:
@@ -225,14 +253,58 @@ WD_SEARCH_TERMS = ["analyst", "associate", "sales", "credit", "investment", "ope
 def http_post_json(url, payload, timeout=30):
     data = json.dumps(payload).encode()
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Content-Type": "application/json",
-                                                          "Accept": "application/json"})
+                                                          "Accept": "application/json", "Accept-Encoding": "gzip"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-            return r.status, json.loads(r.read().decode("utf-8", errors="replace"))
+        with host_lock(url), urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+            return r.status, json.loads(_body(r))
     except urllib.error.HTTPError as e:
         return e.code, None
     except Exception:
         return 0, None
+
+
+class KeepAlive:
+    """Reuses one HTTPS connection for many calls to the same host (a Workday site takes up to ~100),
+    skipping a new TLS handshake each time. Anything unusual falls back to the plain helpers above."""
+
+    def __init__(self, host, timeout=30):
+        self.host, self.timeout, self.con = host, timeout, None
+
+    def _call(self, method, path, body=None):
+        hdrs = {"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"}
+        if body is not None:
+            hdrs["Content-Type"] = "application/json"
+        if self.con is None:
+            self.con = http.client.HTTPSConnection(self.host, timeout=self.timeout, context=SSL_CTX)
+        with host_lock(f"https://{self.host}"):
+            self.con.request(method, path, body=body, headers=hdrs)
+            with self.con.getresponse() as r:
+                return r.status, _body(r)
+
+    def get(self, path):
+        try:
+            status, body = self._call("GET", path)
+            if status == 200:
+                return status, json.loads(body)
+        except Exception:
+            self.close()
+        return http_get_json(f"https://{self.host}{path}")
+
+    def post(self, path, payload):
+        try:
+            status, body = self._call("POST", path, json.dumps(payload).encode())
+            if status == 200:
+                return status, json.loads(body)
+            if status >= 400:
+                return status, None
+        except Exception:
+            self.close()
+        return http_post_json(f"https://{self.host}{path}", payload)
+
+    def close(self):
+        if self.con is not None:
+            self.con.close()
+            self.con = None
 
 
 def wd_posted_iso(text):
@@ -256,12 +328,19 @@ def fetch_workday(slug, company, cfg=None):
         tenant, wd, site = slug.split("|")
     except ValueError:
         return False, []
-    base = f"https://{tenant}.{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
+    api = KeepAlive(f"{tenant}.{wd}.myworkdayjobs.com")
+    try:
+        return _fetch_workday(api, f"/wday/cxs/{tenant}/{site}", tenant, wd, site, slug, company, cfg)
+    finally:
+        api.close()
+
+
+def _fetch_workday(api, base, tenant, wd, site, slug, company, cfg):
     seen, out, ok_any = set(), [], False
     for term in WD_SEARCH_TERMS:
         for offset in range(0, 200, 20):
-            status, data = http_post_json(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset,
-                                                            "searchText": term})
+            status, data = api.post(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset,
+                                                     "searchText": term})
             if status != 200 or not data:
                 break
             ok_any = True
@@ -280,7 +359,7 @@ def fetch_workday(slug, company, cfg=None):
                 # cheap pre-check before paying for the detail call
                 pre, _ = evaluate(job, dict(cfg, max_years_required=None))
                 if pre:
-                    st, det = http_get_json(base + path)
+                    st, det = api.get(base + path)
                     info = (det or {}).get("jobPostingInfo") or {}
                     job["description"] = html_to_text(info.get("jobDescription", ""))[:20000]
                     if info.get("startDate"):
@@ -510,6 +589,7 @@ CREATE TABLE IF NOT EXISTS jobs (
   status TEXT DEFAULT 'new', notes TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_jobs_match ON jobs(match, open, status);
+CREATE INDEX IF NOT EXISTS idx_jobs_board ON jobs(ats, slug, open);
 """
 # status lifecycle: new -> shortlisted / skip -> prepared -> applied
 
@@ -556,14 +636,23 @@ def store_jobs(con, ats, slug, jobs, cfg):
 
 # -------------------------------------------------------------------- filters
 
+@lru_cache(maxsize=4096)
+def _term_patterns(terms):
+    """(one pattern matching any term, [(term, its own pattern), ...]) for a tuple of terms."""
+    clean = [t for t in (t.lower().strip() for t in terms) if t]
+    if not clean:
+        return None, []
+    wrap = r"(?<![a-z0-9])(?:%s)(?![a-z0-9])"
+    return (re.compile(wrap % "|".join(re.escape(t) for t in clean)),
+            [(t, re.compile(wrap % re.escape(t))) for t in clean])
+
+
 def _has_any(text, terms):
-    for t in terms:
-        t = t.lower().strip()
-        if not t:
-            continue
-        if re.search(r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])", text):
-            return t
-    return None
+    """First term (in list order) found in text as a whole word, or None."""
+    any_term, each = _term_patterns(tuple(terms))
+    if any_term is None or not any_term.search(text):
+        return None  # most titles match nothing: one search instead of one per term
+    return next((t for t, pat in each if pat.search(text)), None)
 
 
 WORDNUM = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
@@ -677,19 +766,32 @@ def record_applied(company, title, job_id="", url="", source="manual"):
                     "date": datetime.now().strftime("%Y-%m-%d"), "source": source})
 
 
-def already_applied(company, title, job_id="", applied=None):
-    """Matches by exact job id, or same company + same normalized title (catches reposts of the same role)."""
-    applied = load_applied() if applied is None else applied
-    c, t = _norm(company), _title_key(title)
-    for a in applied:
-        if job_id and a.get("job_id") == job_id:
+class AppliedIndex:
+    """applied.csv arranged for fast lookups: by job id, and by company with titles already normalized."""
+
+    def __init__(self, applied):
+        self.ids = {a.get("job_id") for a in applied if a.get("job_id")}
+        self.titles = {}
+        for a in applied:
+            self.titles.setdefault(_norm(a.get("company")), []).append(_title_key(a.get("title")))
+
+    def has(self, company, title, job_id=""):
+        if job_id and job_id in self.ids:
             return True
-        if _norm(a.get("company")) == c:
-            at = _title_key(a.get("title"))
+        theirs = self.titles.get(_norm(company))
+        if not theirs:
+            return False
+        t = _title_key(title)
+        for at in theirs:
             # same role even if worded a bit differently, e.g. "SDR (Sales Development Representative)"
             if at == t or (min(len(at), len(t)) >= 15 and (at in t or t in at)):
                 return True
-    return False
+        return False
+
+
+def already_applied(company, title, job_id="", applied=None):
+    """Matches by exact job id, or same company + same normalized title (catches reposts of the same role)."""
+    return AppliedIndex(load_applied() if applied is None else applied).has(company, title, job_id)
 
 
 _ABBREV = {"sdr": "sales development representative", "bdr": "business development representative",
@@ -715,8 +817,9 @@ def sync_applied(con):
     if not applied:
         return 0
     n = 0
+    index = AppliedIndex(applied)
     for r in con.execute("SELECT id, company, slug, title FROM jobs WHERE status != 'applied'").fetchall():
-        if already_applied(r["company"], r["title"], r["id"], applied) or already_applied(r["slug"], r["title"], r["id"], applied):
+        if index.has(r["company"], r["title"], r["id"]) or index.has(r["slug"], r["title"], r["id"]):
             con.execute("UPDATE jobs SET status='applied' WHERE id=?", (r["id"],))
             n += 1
     con.commit()
@@ -799,17 +902,23 @@ def export_csv(con, path, where, params=()):
     return len(rows)
 
 
+def fetch_boards(boards, cfg):
+    """Fetch (company, ats, slug) boards; results come back in the same order.
+    Each job-board service has its own queue and gets one request after another. The queues run side by
+    side. Every Workday company has its own website, so up to `workers` of those are read at once."""
+    queues = {ats: ThreadPoolExecutor(max_workers=int(cfg.get("workers", 8)) if ats == "workday" else 1)
+              for ats in {b[1] for b in boards}}
+    try:
+        jobs = [queues[ats].submit(fetch_board, ats, slug, company) for company, ats, slug in boards]
+        return [j.result() for j in jobs]
+    finally:
+        for q in queues.values():
+            q.shutdown()
+
+
 def poll_boards(con, cfg, boards, label="watchlist"):
     """boards: list of (company, ats, slug). Returns (new_matches, failed_boards)."""
-    results = {}
-
-    def work(b):
-        company, ats, slug = b
-        return b, fetch_board(ats, slug, company)
-
-    with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 8))) as ex:
-        for b, res in ex.map(work, boards):
-            results[b] = res
+    results = dict(zip(boards, fetch_boards(boards, cfg)))
     new_matches, failed = [], []
     for (company, ats, slug), (ok, jobs) in results.items():
         if not ok:
@@ -1077,8 +1186,7 @@ def cmd_check_links(args):
         elif m:
             r["_ats"], r["_job_id"] = "greenhouse_embed", m.group(1)
     print(f"Fetching {len(boards)} job boards...")
-    with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 8))) as ex:
-        res = dict(zip(boards, ex.map(lambda b: fetch_board(b[0], b[1], b[1]), boards)))
+    res = dict(zip(boards, fetch_boards([(slug, ats, slug) for ats, slug in boards], cfg)))
     con = db()
     wl = load_watchlist()
     known = known_boards(wl)
