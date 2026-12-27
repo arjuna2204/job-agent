@@ -7948,3 +7948,23 @@ greenhouse:xohealthinc
 greenhouse:youcom
 greenhouse:zinier
 greenhouse:zonecompanysoftwareconsultingllc
+ashby:abode money
+ashby:anthos capital
+ashby:civic roundtable
+ashby:dominion dynamics
+ashby:fort health
+ashby:foundational industries
+ashby:hyperliquid labs
+ashby:jasper ai
+ashby:kobalt labs
+ashby:local infusion
+ashby:merge labs
+ashby:ricursive intelligence
+ashby:spectral labs
+ashby:vibrant planet
+ashby:vytalize health
+ashby:flowgen labs
+ashby:gray swan ai
+ashby:ideal dental
+ashby:nautilus biotechnology
+ashby:scale army careers
