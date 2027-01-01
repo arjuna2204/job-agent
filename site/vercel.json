@@ -16,6 +16,16 @@
       "source": "/pipeline-scout",
       "destination": "/gtm",
       "permanent": true
+    },
+    {
+      "source": "/hot-cue",
+      "destination": "/hotcue",
+      "permanent": true
+    },
+    {
+      "source": "/auto-hot-cue",
+      "destination": "/hotcue",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -30,6 +40,21 @@
     {
       "source": "/api/gtm/:path*",
       "destination": "https://gtm.iamarjunagarwal.com/api/gtm/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/auto-hot-cue",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"auto-hot-cue.html\""
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

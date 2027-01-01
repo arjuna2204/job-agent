@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Auto Hot Cue (beta)</title>
+<style>
+:root{--bg:#FAFAF7;--ink:#131313;--soft:#5F5F58;--line:#DEDED6;--tile:#fff;--blue:#3A57F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 24px 120px}
+h1{font-size:clamp(40px,7vw,76px);line-height:.95;letter-spacing:-.045em;margin:0 0 16px}
+h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-size:19px;letter-spacing:-.01em;margin:0}
+p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}
+.beta{font-size:15px;font-weight:600;background:#CFE0C6;border-radius:99px;padding:4px 12px;display:inline-block;margin-bottom:18px}
+.step{border-top:1.5px solid var(--ink);padding:24px 0 28px}
+.step[hidden],[hidden]{display:none!important}
+button,select,input[type=file]::file-selector-button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;border-radius:99px;border:1.5px solid var(--ink);background:none;color:var(--ink);padding:0 18px;cursor:pointer}
+input[type=file]{font:inherit;max-width:100%}input[type=file]::file-selector-button{margin-right:12px}
+button.main{background:var(--ink);color:#fff}button.main:hover{background:var(--blue);border-color:var(--blue)}button:disabled{opacity:.4;cursor:default}
+select{border-radius:12px;font-weight:500;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:block;font-weight:600;margin:14px 0 6px}label.check{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;margin:0}input[type=checkbox]{width:20px;height:20px;flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:12px;font-weight:500}.bad{color:#A32512}
+progress{width:100%;height:10px;accent-color:var(--blue)}
+.trk{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.trk.off{opacity:.55}
+.trk header>*{min-width:0;max-width:100%}.trk h3{overflow-wrap:anywhere}
+.trk header{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.flag{background:#FFE3A3;border-radius:99px;padding:3px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+svg{display:block;width:100%;height:96px;margin:12px 0;cursor:pointer;touch-action:manipulation}
+.cues{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:6px 20px}
+.cues li{display:flex;min-width:0;align-items:center;gap:6px}
+.cues select{flex:1 1 90px;min-width:0;padding:0 10px}
+.cues button{padding:0;width:44px;flex:none}.cues .pad{color:#fff;border:0;border-radius:10px;text-shadow:0 0 3px #000a}
+.time{font-variant-numeric:tabular-nums;width:46px;text-align:right}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--ink);padding:14px 0;z-index:2}
+ol.how li{margin:0 0 8px;max-width:64ch}
+@media(max-width:480px){main{padding:28px 16px 100px}.cues{grid-template-columns:1fr;gap:16px}.cues li{flex-wrap:wrap}.cues select{order:1;flex-basis:100%}.cues .time{flex:1;text-align:left;padding-left:6px}}
+</style>
+</head>
+<body>
+<main>
+<span class="beta">Beta · free</span>
+<h1>Auto Hot Cue</h1>
+<p>Finds the sections of each song in a Rekordbox playlist and sets up to 8 named hot cues. Your music stays on this computer, and this page is blocked from sending anything anywhere.</p>
+<p class="soft">It gets some songs wrong. Check the cues here, and back up your Rekordbox library before you import them.</p>
+
+<section class="step" aria-labelledby="s1"><h2 id="s1">1. Choose your Rekordbox library</h2>
+<p class="soft">In Rekordbox, choose File, then “Export Collection in xml format”. Then pick that file here.</p>
+<input type="file" id="xml" accept=".xml" aria-labelledby="s1"><p class="msg" id="m1" role="status"></p></section>
+
+<section class="step" id="b2" hidden aria-labelledby="s2"><h2 id="s2">2. Choose a playlist and your music folder</h2>
+<label for="list">Playlist</label><select id="list"></select>
+<label for="dir">Folder with these songs</label>
+<p class="soft">Your browser may call this “uploading”. Nothing is uploaded; it only means this page can read the files.</p>
+<input type="file" id="dir" webkitdirectory multiple>
+<label class="check"><input type="checkbox" id="redo"> Also replace hot cues on songs that already have them</label>
+<p class="msg" id="m2" role="status"></p>
+<div class="row"><button class="main" id="go" disabled>Find the cues</button><button id="stop" hidden>Stop</button></div>
+<progress id="prog" hidden aria-label="Songs finished"></progress></section>
+
+<section class="step" id="b3" hidden aria-labelledby="s3"><h2 id="s3">3. Check the cues</h2>
+<p class="soft">Press a pad letter to hear it. The arrows move a cue one beat. Click the picture to play from there.</p>
+<p class="soft">Songs marked “Give this a listen” had less obvious section changes.</p>
+<div id="tracks"></div>
+<div class="bar row"><button class="main" id="save">Save cue file</button><button id="quiet">Stop the music</button><span id="m3" role="status"></span></div></section>
+
+<section class="step" id="b4" hidden aria-labelledby="s4"><h2 id="s4">4. Bring the cues into Rekordbox</h2>
+<ol class="how"><li>Back up first: File, Library, Backup Library.</li><li>In Preferences, View, Layout, turn on “rekordbox xml”.</li><li>In Preferences, Advanced, Database, choose the file you just saved as the “Imported Library”.</li><li>Open “rekordbox xml” in the left sidebar and find the playlist that starts with “Auto Hot Cue”.</li><li>Open that playlist, right-click one song and choose “Import To Collection”. If it asks to load information in the tag of the library being imported, say yes. Check its pads in your collection. If they look right, select the rest of the songs and do the same.</li></ol>
+<p class="soft">Menu names can differ a little between Rekordbox versions.</p></section>
+</main>
+<script id="engine">/* Auto Hot Cue: finds the sections of a song. No libraries, no network.
+   beatFeatures(samples, sampleRate, beats) -> what each beat sounds like
+   analyze(features, beats, options)        -> sections and up to 8 cues
+   beats: [{t: seconds, n: 1..4}] from the DJ's own Rekordbox beat grid. */
+(function (root) {
+  'use strict';
+  const FFT = 2048, HOP = 1024, BANDS = 32;
+
+  function makeFFT(n) {
+    const cos = new Float64Array(n / 2), sin = new Float64Array(n / 2), rev = new Uint32Array(n), bits = Math.log2(n);
+    for (let i = 0; i < n / 2; i++) { cos[i] = Math.cos(2 * Math.PI * i / n); sin[i] = Math.sin(2 * Math.PI * i / n); }
+    for (let i = 0; i < n; i++) { let r = 0; for (let b = 0; b < bits; b++) r |= ((i >> b) & 1) << (bits - 1 - b); rev[i] = r; }
+    return function (re, im) {
+      for (let i = 0; i < n; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+      for (let size = 2; size <= n; size *= 2) {
+        const h = size / 2, step = n / size;
+        for (let i = 0; i < n; i += size) for (let j = 0, k = 0; j < h; j++, k += step) {
+          const a = i + j, b = a + h, tr = re[b] * cos[k] + im[b] * sin[k], ti = im[b] * cos[k] - re[b] * sin[k];
+          re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+        }
+      }
+    };
+  }
+
+  /** One row per beat: 32 band levels (dB) from low to high, then 12 pitch classes. */
+  function beatFeatures(x, sr, beats) {
+    const fft = makeFFT(FFT), half = FFT / 2, win = new Float64Array(FFT);
+    for (let i = 0; i < FFT; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / FFT);
+    const mel = (f) => 2595 * Math.log10(1 + f / 700), lo = mel(30), hi = mel(Math.min(10000, sr / 2));
+    const band = new Int16Array(half).fill(-1), pc = new Int16Array(half).fill(-1), count = new Float64Array(BANDS);
+    for (let k = 1; k < half; k++) {
+      const f = k * sr / FFT;
+      if (f >= 30 && f < 10000) { band[k] = Math.min(BANDS - 1, Math.floor((mel(f) - lo) / (hi - lo) * BANDS)); count[band[k]]++; }
+      if (f >= 110 && f < 2000) pc[k] = ((Math.round(12 * Math.log2(f / 440)) % 12) + 12) % 12;
+    }
+    const nb = beats.length, sum = Array.from({ length: nb }, () => new Float64Array(BANDS + 12)), num = new Float64Array(nb);
+    const re = new Float64Array(FFT), im = new Float64Array(FFT);
+    let b = 0;
+    for (let s = 0; s + FFT <= x.length; s += HOP) {
+      const t = (s + half) / sr;
+      while (b + 1 < nb && beats[b + 1].t <= t) b++;
+      if (t < beats[b].t) continue;
+      if (b === nb - 1 && t > beats[b].t + 1) break;
+      for (let i = 0; i < FFT; i++) { re[i] = x[s + i] * win[i]; im[i] = 0; }
+      fft(re, im);
+      const row = sum[b];
+      num[b]++;
+      for (let k = 1; k < half; k++) {
+        const p = re[k] * re[k] + im[k] * im[k];
+        if (band[k] >= 0) row[band[k]] += p;
+        if (pc[k] >= 0) row[BANDS + pc[k]] += Math.sqrt(p);
+      }
+    }
+    return sum.map((row, i) => {
+      const n = num[i] || 1, out = new Array(BANDS + 12);
+      for (let k = 0; k < BANDS; k++) out[k] = Math.round(100 * 10 * Math.log10(row[k] / n / (count[k] || 1) + 1e-6)) / 100;
+      let top = 1e-9;
+      for (let k = 0; k < 12; k++) top = Math.max(top, row[BANDS + k]);
+      for (let k = 0; k < 12; k++) out[BANDS + k] = Math.round(1000 * row[BANDS + k] / top) / 1000;
+      return out;
+    });
+  }
+
+  const mean = (a) => a.reduce((s, v) => s + v, 0) / (a.length || 1);
+  const quant = (a, q) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))]; };
+  const dB = (rows, from, to) => rows.map((r) => 10 * Math.log10(mean(r.slice(from, to).map((v) => 10 ** (v / 10)))));
+
+  const DEFAULTS = { max: 8, names: 'auto', short: 2, wide: 8, penalty: 0.7, eight: 1.2, four: 0, odd: -1.2, phase: 0.3, drums: 0.74, early: 1, reach: 75 };
+
+  function analyze(feat, beats, options) {
+    const o = Object.assign({}, DEFAULTS, options);
+    // Bars start on beat 1 of the DJ's grid.
+    const starts = [];
+    for (let i = 0; i < beats.length; i++) if (beats[i].n === 1 && i + 4 <= beats.length) starts.push(i);
+    const N = starts.length;
+    if (N < 16) return { cues: [], sections: [], bars: [], clear: 0, reason: 'too short' };
+    const bars = starts.map((s) => feat[0].map((_, k) => mean([0, 1, 2, 3].map((j) => feat[s + j][k]))));
+    const time = starts.map((s) => beats[s].t);
+    const bass = dB(bars, 0, 3), mids = dB(bars, 6, 20), highs = dB(bars, 20, 32), loud = dB(bars, 0, 32);
+
+    // Even out each measurement so no single one dominates, and ignore silence.
+    const floor = quant(loud, 0.9) - 35, Z = bars.map((r) => r.slice());
+    for (let k = 0; k < BANDS + 12; k++) {
+      const col = bars.map((r) => (k < BANDS ? Math.max(r[k], floor - 10) : r[k])), m = mean(col), sd = Math.sqrt(mean(col.map((v) => (v - m) ** 2)));
+      const w = (k < 3 ? 2 : k < BANDS ? 1 : 0.7) / Math.max(sd, k < BANDS ? 1.5 : 0.08);
+      for (let i = 0; i < N; i++) Z[i][k] = (col[i] - m) * w;
+    }
+    // How different are the bars after this line from the bars before it?
+    const change = (w) => {
+      const v = new Array(N).fill(0);
+      for (let b = 2; b < N - 1; b++) {
+        const L = Z.slice(Math.max(0, b - w), b), R = Z.slice(b, Math.min(N, b + w));
+        let d = 0;
+        for (let k = 0; k < BANDS + 12; k++) {
+          const ml = mean(L.map((r) => r[k])), mr = mean(R.map((r) => r[k]));
+          const spread = (mean(L.map((r) => (r[k] - ml) ** 2)) + mean(R.map((r) => (r[k] - mr) ** 2))) / 2;
+          d += (ml - mr) ** 2 / (0.6 + spread);
+        }
+        v[b] = Math.sqrt(d);
+      }
+      return v;
+    };
+    const norm = (v) => { const m = mean(v), s = Math.sqrt(mean(v.map((q) => (q - m) ** 2))) || 1; return v.map((q) => (q - m) / s); };
+    const c1 = norm(change(o.short)), c2 = norm(change(o.wide));
+    let nov = c1.map((v, i) => v * 0.6 + c2[i] * 0.4);
+    // Keep the exact bar of a change, not its neighbours.
+    nov = nov.map((v, i) => { const m = Math.max(nov[i - 1] ?? -9, nov[i + 1] ?? -9); return v >= m ? v : v - 0.6 * (m - v) - 0.3; });
+    // Music moves in 4s and 8s: find which count this song uses.
+    const sums = Array.from({ length: 8 }, (_, p) => mean(nov.filter((_, i) => i % 8 === p).map((v) => Math.max(0, v))));
+    const p8 = sums.indexOf(Math.max(...sums));
+    nov = nov.map((v, i) => v + ((i - p8) % 8 === 0 ? o.phase : (i - p8) % 4 === 0 ? o.phase / 2 : -o.phase));
+
+    // Best set of section starts, favouring 8-bar sections.
+    const best = new Array(N + 1).fill(-1e9), prev = new Array(N + 1).fill(0);
+    best[0] = 0;
+    for (let e = 4; e <= N; e++) for (let s = Math.max(0, e - 64); s <= e - 4; s++) {
+      if (best[s] <= -1e8) continue;
+      const len = e - s, fit = e === N || s === 0 ? 0 : len % 8 === 0 ? o.eight : len % 4 === 0 ? o.four : o.odd;
+      const v = best[s] + fit + (e < N ? nov[e] - o.penalty : 0);
+      if (v > best[e]) { best[e] = v; prev[e] = s; }
+    }
+    const cuts = [];
+    for (let e = N; e > 0; e = prev[e]) cuts.unshift(prev[e]);
+    const secs = cuts.map((s, i) => {
+      const e = cuts[i + 1] ?? N, avg = (a) => mean(a.slice(s, e));
+      return { bar: s, end: e, start: time[s], strength: i ? nov[s] : 0, bass: avg(bass), mids: avg(mids), highs: avg(highs), loud: avg(loud),
+        rise: e - s >= 4 ? mean(highs.slice(e - 2, e)) - mean(highs.slice(s, s + 2)) : 0,
+        v: Z[0].map((_, k) => mean(Z.slice(s, e).map((r) => r[k]))) };
+    });
+
+    label(secs, o, { bass, loud, bpm: 60 * (beats.length - 1) / (beats.at(-1).t - beats[0].t) });
+    // Drums spread evenly over the 12 pitches; notes pile up on a few.
+    const flat = bars.map((b) => mean(b.slice(BANDS)));
+    const cues = choose(secs, o, { time, N, loud, top: quant(loud, 0.85), flat });
+    return { cues, sections: secs.map(({ v, ...s }) => s), time, loud, flat, clear: mean(secs.slice(1).map((s) => s.strength)) };
+  }
+
+  function label(secs, o, bar) {
+    const bassTop = quant(bar.bass, 0.8), loudTop = quant(bar.loud, 0.85), last = secs.length - 1;
+    const full = (s) => s.bass > bassTop - 5 && s.loud > loudTop - 4;
+    // Club tracks take the bass away and bring it back; songs mostly don't.
+    const gaps = secs.slice(1, -1).filter((s) => s.bass < bassTop - 7).reduce((n, s) => n + s.end - s.bar, 0) / (secs.at(-1).end || 1);
+    const club = o.names === 'club' || (o.names === 'auto' && bar.bpm >= 118 && bar.bpm <= 135 && gaps > 0.05);
+    const energy = secs.map((s) => s.loud + 0.5 * s.highs + 0.5 * s.mids), hi = quant(energy.slice(1, last), 0.65);
+    secs.forEach((s, i) => {
+      const next = secs[i + 1];
+      if (i === 0 && (s.end - s.bar <= 32)) s.label = 'Intro';
+      else if (i === last && i > 0 && (s.loud < loudTop - 1.5 || s.bass < bassTop - 3 || s.end - s.bar <= 16)) s.label = 'Outro';
+      else if (club) s.label = full(s) ? 'Drop' : next && full(next) && s.end - s.bar <= 16 && (s.rise > 1.5 || s.loud > secs[i - 1]?.loud) ? 'Build' : s.bass < bassTop - 7 ? 'Breakdown' : 'Verse';
+      else s.label = energy[i] >= hi ? 'Chorus' : s.loud < loudTop - 6 && i > 1 ? 'Bridge' : 'Verse';
+    });
+  }
+
+  function choose(secs, o, c) {
+    // Pad A: where melody or vocals arrive. A beat-only opening gets a memory cue instead.
+    // A quiet opening that already has a tune still counts as the start.
+    let a = 0;
+    while (a < Math.min(33, c.N - 1) && c.flat[a] > o.drums && c.loud[a] > c.top - 20) a++;
+    a = a >= 4 && a < 33 ? Math.round(a / 4) * 4 : 0;
+    const A = { bar: a, time: c.time[a], label: 'Intro' }, out = [A];
+    if (a >= 4) out.memory = c.time[0];
+    const rest = secs.filter((s) => s.bar > a + 2), outro = rest.findLast((s) => s.label === 'Outro');
+    const rank = rest.filter((s) => s !== outro).map((s) => {
+      const before = secs[secs.indexOf(s) - 1];
+      return { s, r: s.strength + (s.label !== before.label ? 1 : 0) + (s.label === 'Drop' || s.label === 'Chorus' ? 0.6 : 0)
+        // DJs mix in from the front, so the first few sections matter most.
+        + (s.start - A.time < o.reach ? o.early : 0) };
+    }).sort((x, y) => y.r - x.r).slice(0, o.max - 1 - (outro ? 1 : 0)).map((x) => x.s);
+    if (outro) rank.push(outro);
+    rank.sort((x, y) => x.bar - y.bar).forEach((s) => out.push({ bar: s.bar, time: s.start, label: s.label }));
+    const total = {}, seen = {};
+    out.forEach((q) => { total[q.label] = (total[q.label] || 0) + 1; });
+    out.forEach((q) => { seen[q.label] = (seen[q.label] || 0) + 1; q.name = total[q.label] > 1 ? `${q.label} ${seen[q.label]}` : q.label; });
+    return out;
+  }
+
+  const api = { beatFeatures, analyze, DEFAULTS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HotCueEngine = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>/* Reads a Rekordbox XML export and writes a new one with the cues added. */
+(function (root) {
+  'use strict';
+  const COLORS = { Intro: [40, 226, 20], Verse: [48, 90, 255], Chorus: [230, 40, 40], Drop: [230, 40, 40], Build: [224, 100, 27], Breakdown: [180, 50, 255], Bridge: [16, 177, 118], Outro: [195, 175, 4], Cue: [255, 18, 123] };
+  const fileName = (loc) => { let p = loc; try { p = decodeURIComponent(loc); } catch (e) { /* keep as written */ } return p.replace(/^file:\/\/localhost/, '').normalize('NFC'); };
+
+  function read(text, Parser) {
+    const doc = new Parser().parseFromString(text, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length || !doc.getElementsByTagName('DJ_PLAYLISTS').length) throw new Error('This is not a Rekordbox XML export.');
+    const tracks = new Map(), byPath = new Map();
+    for (const el of Array.from(doc.getElementsByTagName('COLLECTION')[0].getElementsByTagName('TRACK'))) {
+      const marks = Array.from(el.getElementsByTagName('POSITION_MARK'));
+      const t = { id: el.getAttribute('TrackID'), title: el.getAttribute('Name') || '', artist: el.getAttribute('Artist') || '', path: fileName(el.getAttribute('Location') || ''), length: +el.getAttribute('TotalTime') || 0, el,
+        hot: marks.filter((m) => +m.getAttribute('Num') >= 0).length,
+        tempo: Array.from(el.getElementsByTagName('TEMPO')).map((m) => ({ t: +m.getAttribute('Inizio'), bpm: +m.getAttribute('Bpm'), n: +m.getAttribute('Battito') || 1, metro: m.getAttribute('Metro') || '4/4' })).filter((m) => m.bpm > 20).sort((a, b) => a.t - b.t) };
+      tracks.set(t.id, t); byPath.set(el.getAttribute('Location'), t);
+    }
+    const playlists = [];
+    (function walk(node, path) {
+      for (const n of Array.from(node.childNodes)) {
+        if (n.nodeName !== 'NODE') continue;
+        const name = n.getAttribute('Name') || '';
+        if (n.getAttribute('Type') === '1') {
+          const list = Array.from(n.childNodes).filter((k) => k.nodeName === 'TRACK').map((k) => tracks.get(k.getAttribute('Key')) || byPath.get(k.getAttribute('Key'))).filter(Boolean);
+          if (list.length) playlists.push({ name, full: [...path, name].join(' / '), tracks: [...new Set(list)] });
+        } else walk(n, name === 'ROOT' ? path : [...path, name]);
+      }
+    })(doc.getElementsByTagName('PLAYLISTS')[0] || doc.createElement('x'), []);
+    return { doc, tracks: [...tracks.values()], playlists };
+  }
+
+  /** The DJ's own beat grid, written out beat by beat. */
+  function beats(tempo, length) {
+    const out = [];
+    tempo.forEach((m, i) => {
+      const step = 60 / m.bpm, end = tempo[i + 1] ? tempo[i + 1].t - step / 2 : length;
+      for (let k = 0, t = m.t; t < end; k++, t = m.t + k * step) out.push({ t, n: ((m.n - 1 + k) % 4) + 1 });
+    });
+    return out;
+  }
+
+  /** Match songs to files by name, then by how much of the folder path agrees. */
+  function matcher(files) {
+    const map = new Map(), parts = (p) => p.toLowerCase().split('/').filter(Boolean).reverse();
+    for (const f of files) { const p = (f.webkitRelativePath || f.name).normalize('NFC'), k = parts(p)[0]; if (!map.has(k)) map.set(k, []); map.get(k).push({ f, p: parts(p) }); }
+    return (track) => {
+      const want = parts(track.path), found = map.get(want[0]);
+      if (!found) return null;
+      const same = (p) => { let i = 0; while (i < p.length && p[i] === want[i]) i++; return i; };
+      return found.reduce((a, b) => (same(b.p) > same(a.p) ? b : a)).f;
+    };
+  }
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+  const attrs = (el) => Array.from(el.attributes).map((a) => ` ${a.name}="${esc(a.value)}"`).join('');
+
+  /** items: [{track, cues: [{name, label, time}], memory}]. Keeps each song's details, grid and memory cues. */
+  function write(items, playlist) {
+    const body = items.map(({ track, cues, memory }) => {
+      const keep = Array.from(track.el.childNodes).filter((n) => n.nodeType === 1 && !(n.nodeName === 'POSITION_MARK' && +n.getAttribute('Num') >= 0));
+      const lines = keep.map((n) => `<${n.nodeName}${attrs(n)}/>`);
+      const has = (t) => keep.some((n) => n.nodeName === 'POSITION_MARK' && Math.abs(+n.getAttribute('Start') - t) < 0.02);
+      if (memory != null && !has(memory)) lines.push(`<POSITION_MARK Name="" Type="0" Start="${memory.toFixed(3)}" Num="-1"/>`);
+      cues.slice(0, 8).forEach((c, i) => { const [r, g, b] = COLORS[c.label] || COLORS.Cue; lines.push(`<POSITION_MARK Name="${esc(c.name)}" Type="0" Start="${c.time.toFixed(3)}" Num="${i}" Red="${r}" Green="${g}" Blue="${b}"/>`); });
+      return `    <TRACK${attrs(track.el)}>\n${lines.map((l) => '      ' + l).join('\n')}\n    </TRACK>`;
+    });
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<DJ_PLAYLISTS Version="1.0.0">\n  <PRODUCT Name="rekordbox" Version="7.0.0" Company="AlphaTheta"/>\n  <COLLECTION Entries="${items.length}">\n${body.join('\n')}\n  </COLLECTION>\n  <PLAYLISTS>\n    <NODE Type="0" Name="ROOT" Count="1">\n      <NODE Name="${esc(playlist)}" Type="1" KeyType="0" Entries="${items.length}">\n${items.map((i) => `        <TRACK Key="${esc(i.track.id)}"/>`).join('\n')}\n      </NODE>\n    </NODE>\n  </PLAYLISTS>\n</DJ_PLAYLISTS>\n`;
+  }
+  const api = { read, beats, matcher, write, COLORS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HotCueLibrary = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>(function () {
+  'use strict';
+  const L = HotCueLibrary, E = HotCueEngine, $ = (id) => document.getElementById(id), RATE = 22050, LISTEN = 1.15;
+  let lib = null, find = null, results = [], stopped = false, picked = null;
+  const audio = new Audio();
+  const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids); return n; };
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const say = (id, text, bad) => { $(id).textContent = text; $(id).classList.toggle('bad', !!bad); };
+  const songs = (n) => `${n} song${n === 1 ? '' : 's'}`;
+
+  $('xml').onchange = async () => {
+    const f = $('xml').files[0];
+    if (!f) return;
+    try {
+      lib = L.read(await f.text(), DOMParser);
+      if (!lib.playlists.length) throw new Error('There are no playlists in this file.');
+      $('list').replaceChildren(...lib.playlists.map((p, i) => el('option', { value: i, textContent: `${p.full} (${p.tracks.length})` })));
+      say('m1', `Found ${songs(lib.tracks.length)} and ${lib.playlists.length} playlist${lib.playlists.length === 1 ? '' : 's'}.`);
+      $('b2').hidden = false; plan();
+    } catch (e) { lib = null; $('b2').hidden = true; say('m1', e.message, true); }
+  };
+  $('dir').onchange = () => { find = $('dir').files.length ? L.matcher($('dir').files) : null; plan(); };
+  $('list').onchange = plan; $('redo').onchange = plan;
+
+  function plan() {
+    if (!lib) return [];
+    const all = lib.playlists[+$('list').value || 0].tracks, todo = all.filter((t) => $('redo').checked || !t.hot), skip = all.length - todo.length;
+    const grid = todo.filter((t) => t.tempo.length && t.tempo.every((m) => m.metro === '4/4')), ready = find ? grid.filter((t) => find(t)) : [];
+    const notes = [];
+    if (find) notes.push(`${songs(ready.length)} ready.`);
+    if (skip) notes.push(`${songs(skip)} skipped: hot cues already set.`);
+    if (todo.length - grid.length) notes.push(`${songs(todo.length - grid.length)} skipped: no 4/4 beat grid. Analyze them in Rekordbox first.`);
+    if (find && grid.length - ready.length) notes.push(`${songs(grid.length - ready.length)} not found in that folder.`);
+    say('m2', notes.join(' '), find && !ready.length);
+    $('go').disabled = !ready.length;
+    return ready;
+  }
+
+  // The measuring runs beside the page so it stays responsive.
+  let worker = null, wait = new Map(), n = 0;
+  try {
+    worker = new Worker(URL.createObjectURL(new Blob([$('engine').textContent, ';onmessage=(e)=>{const d=e.data;try{postMessage({id:d.id,out:self.HotCueEngine.beatFeatures(d.x,d.sr,d.beats)})}catch(err){postMessage({id:d.id,error:String(err)})}}'], { type: 'text/javascript' })));
+    worker.onmessage = (e) => { const w = wait.get(e.data.id); wait.delete(e.data.id); if (w) e.data.error ? w[1](new Error(e.data.error)) : w[0](e.data.out); };
+    worker.onerror = () => { worker = null; wait.forEach((w) => w[1](new Error('Could not measure this song.'))); wait.clear(); };
+  } catch (e) { worker = null; }
+  const measure = (x, beats) => (worker ? new Promise((ok, no) => { wait.set(++n, [ok, no]); worker.postMessage({ id: n, x, sr: RATE, beats }, [x.buffer]); }) : Promise.resolve(E.beatFeatures(x, RATE, beats)));
+
+  async function one(track) {
+    const file = find(track), buf = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await file.arrayBuffer());
+    const x = new Float32Array(buf.length);
+    for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) x[i] += d[i] / buf.numberOfChannels; }
+    const dur = buf.duration, beats = L.beats(track.tempo, dur), feat = await measure(x, beats);
+    const r = { track, file, dur, beats, feat, names: 'auto', use: true };
+    work(r);
+    if (!r.cues.length) throw new Error('This song is too short to split into sections.');
+    return r;
+  }
+  function work(r) {
+    const a = E.analyze(r.feat, r.beats, { names: r.names });
+    Object.assign(r, { cues: a.cues.map((c) => ({ ...c })), memory: a.cues.memory, sections: a.sections, time: a.time, loud: a.loud, clear: a.clear });
+  }
+
+  $('go').onclick = async () => {
+    const list = plan(), failed = [];
+    picked = lib.playlists[+$('list').value];
+    results = []; stopped = false; audio.pause();
+    $('tracks').replaceChildren(); $('b3').hidden = $('b4').hidden = true; say('m3', '');
+    for (const id of ['go', 'list', 'dir', 'redo', 'xml']) $(id).disabled = true;
+    $('stop').hidden = $('prog').hidden = false; $('prog').max = list.length; $('prog').value = 0;
+    for (const [i, t] of list.entries()) {
+      if (stopped) break;
+      say('m2', `Listening to ${t.title} (${i + 1} of ${list.length})`);
+      try { const r = await one(t); results.push(r); $('b3').hidden = false; $('tracks').append(card(r)); } catch (e) { failed.push(t.title); }
+      $('prog').value = i + 1;
+    }
+    for (const id of ['go', 'list', 'dir', 'redo', 'xml']) $(id).disabled = false;
+    $('stop').hidden = $('prog').hidden = true;
+    say('m2', `${stopped ? 'Stopped. ' : ''}Cued ${songs(results.length)}.${failed.length ? ` Couldn't read: ${failed.join(', ')}.` : ''}`, !results.length);
+  };
+  $('stop').onclick = () => { stopped = true; };
+  $('quiet').onclick = () => audio.pause();
+
+  function play(r, t) {
+    if (audio.dataset.id !== r.track.id) { if (audio.src) URL.revokeObjectURL(audio.src); audio.src = URL.createObjectURL(r.file); audio.dataset.id = r.track.id; }
+    audio.currentTime = t; audio.play().catch(() => say('m3', 'Your browser could not play this file.'));
+  }
+  function rename(r) {
+    const total = {}, seen = {};
+    r.cues.sort((a, b) => a.time - b.time);
+    r.cues.forEach((c) => { total[c.label] = (total[c.label] || 0) + 1; });
+    r.cues.forEach((c) => { seen[c.label] = (seen[c.label] || 0) + 1; c.name = total[c.label] > 1 ? `${c.label} ${seen[c.label]}` : c.label; });
+  }
+  const color = (label) => `rgb(${(L.COLORS[label] || L.COLORS.Cue).join(',')})`;
+
+  function card(r) {
+    const box = el('article', { className: 'trk' }), title = r.track.artist ? `${r.track.artist} – ${r.track.title}` : r.track.title;
+    const use = el('input', { type: 'checkbox', checked: true }), names = el('select', { ariaLabel: `Section names for ${title}` },
+      ...[['auto', 'Names: automatic'], ['club', 'Names: drop, build, breakdown'], ['song', 'Names: verse, chorus']].map(([value, textContent]) => el('option', { value, textContent })));
+    use.onchange = () => { r.use = use.checked; box.classList.toggle('off', !r.use); };
+    names.onchange = () => { r.names = names.value; work(r); draw(); };
+    const head = el('header', {}, el('label', { className: 'check' }, use, el('h3', { textContent: title })), el('div', { className: 'row' }));
+    if (r.clear < LISTEN) head.lastChild.append(el('span', { className: 'flag', textContent: 'Give this a listen' }));
+    head.lastChild.append(names);
+    const pic = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), list = el('ol', { className: 'cues' });
+    pic.setAttribute('viewBox', '0 0 1000 96'); pic.setAttribute('preserveAspectRatio', 'none'); pic.setAttribute('aria-hidden', 'true');
+    pic.onclick = (e) => { const b = pic.getBoundingClientRect(); play(r, (e.clientX - b.left) / b.width * r.dur); };
+    const add = el('button', { textContent: 'Add a cue where it’s playing' });
+    add.onclick = () => {
+      if (audio.dataset.id !== r.track.id) return say('m3', 'Play this song first, then add a cue.');
+      const near = r.beats.reduce((a, b) => (Math.abs(b.t - audio.currentTime) < Math.abs(a.t - audio.currentTime) ? b : a));
+      r.cues.push({ time: near.t, label: 'Cue' }); rename(r); draw();
+    };
+    function draw() {
+      const top = Math.max(...r.loud), shape = (tag, a) => { const s = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in a) s.setAttribute(k, a[k]); pic.append(s); }, X = (t) => t / r.dur * 1000;
+      pic.replaceChildren();
+      r.sections.forEach((s) => { for (let b = s.bar; b < s.end; b++) { const h = Math.max(3, 92 * (1 + (r.loud[b] - top) / 26)), x = X(r.time[b]); shape('rect', { x, y: 96 - h, width: Math.max(1, X(r.time[b + 1] ?? r.dur) - x - 0.8), height: h, fill: color(s.label), opacity: 0.45 }); } });
+      r.cues.forEach((c) => shape('rect', { x: X(c.time) - 1.5, y: 0, width: 3, height: 96, fill: '#131313' }));
+      list.replaceChildren(...r.cues.map((c, i) => {
+        const letter = 'ABCDEFGH'[i], at = `${letter}, ${c.name}`;
+        const pad = el('button', { className: 'pad', textContent: letter, ariaLabel: `Play cue ${at}` });
+        pad.style.background = color(c.label); pad.onclick = () => play(r, c.time);
+        const kind = el('select', { ariaLabel: `Name of cue ${at}` }, ...Object.keys(L.COLORS).map((k) => el('option', { value: k, textContent: k === c.label ? c.name : k, selected: k === c.label })));
+        kind.onchange = () => { c.label = kind.value; rename(r); draw(); };
+        const move = (d) => () => { let k = r.beats.findIndex((b) => b.t >= c.time - 0.01); k = Math.max(0, Math.min(r.beats.length - 1, k + d)); if (r.cues.some((q) => q !== c && Math.abs(q.time - r.beats[k].t) < 0.01)) return; c.time = r.beats[k].t; rename(r); draw(); list.children[r.cues.indexOf(c)]?.querySelectorAll('button')[d < 0 ? 1 : 2].focus(); };
+        const back = el('button', { textContent: '←', ariaLabel: `Move cue ${at} one beat earlier` }), on = el('button', { textContent: '→', ariaLabel: `Move cue ${at} one beat later` }), del = el('button', { textContent: '×', ariaLabel: `Remove cue ${at}` });
+        back.onclick = move(-1); on.onclick = move(1); del.onclick = () => { r.cues.splice(i, 1); rename(r); draw(); add.focus(); };
+        return el('li', {}, pad, el('span', { className: 'time', textContent: clock(c.time) }), kind, back, on, del);
+      }));
+      add.hidden = r.cues.length >= 8;
+    }
+    draw(); box.append(head, pic, list, add);
+    return box;
+  }
+
+  $('save').onclick = () => {
+    const items = results.filter((r) => r.use && r.cues.length);
+    if (!items.length) return say('m3', 'Tick at least one song first.');
+    const url = URL.createObjectURL(new Blob([L.write(items, `Auto Hot Cue - ${picked.name}`)], { type: 'application/xml' }));
+    const a = el('a', { href: url, download: `Auto Hot Cue - ${picked.name.replace(/[\\/:*?"<>|]/g, ' ')}.xml` });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    say('m3', `Saved ${songs(items.length)}. Next: step 4.`); $('b4').hidden = false;
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekordbox Auto Hot Cue · Free download and guide</title>
+<meta name="description" content="A free beta for DJs that sets up to 8 named hot cues on the songs in a Rekordbox playlist. Download it and follow the steps, from export to import.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rekordbox Auto Hot Cue">
+<meta property="og:description" content="Sets up to 8 named hot cues on the songs in a Rekordbox playlist. Free beta, ready to download.">
+<meta property="og:image" content="https://iamarjunagarwal.com/assets/img/og-d.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://iamarjunagarwal.com/hotcue">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.className+=' js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/base.css?v=25">
+<link rel="stylesheet" href="/assets/css/d.css?v=25">
+<style>
+.hc-top{padding-block:64px 56px}
+.hc-top h1{font-size:clamp(48px,9vw,120px);margin:18px 0 26px;max-width:9em}
+.hc-top .lead{font:600 clamp(21px,2.4vw,29px)/1.25 var(--disp);letter-spacing:-.02em;max-width:720px}
+.hc-top .ctas{justify-content:flex-start}
+.hc-top .fine{color:#5c5c56;font-size:15px;margin-top:16px;max-width:620px}
+.hc-sec{padding-block:48px;scroll-margin-top:40px}
+.hc-sec h2{font-size:clamp(36px,5vw,60px);border-bottom:1.5px solid var(--ink);padding-bottom:14px}
+.hc-list{counter-reset:h}
+.hc-list>li{counter-increment:h;display:grid;grid-template-columns:56px minmax(0,1fr);padding:30px 0;border-bottom:1px solid var(--line)}
+.hc-list>li::before{content:counter(h);font:700 34px/1 var(--disp);color:var(--blue)}
+.hc-list h3{font:700 25px/1.15 var(--disp);letter-spacing:-.025em;margin-bottom:10px}
+.hc-list p,.hc-need li,.hc-help dd{max-width:66ch}
+.hc-list p+p,.hc-list ul+p,.hc-list ol+p{margin-top:10px}
+.hc-list ul,.hc-list li ol{margin-top:10px;padding-left:22px;display:grid;gap:7px;max-width:64ch}
+.hc-list ul{list-style:disc}
+.hc-list li ol{list-style:decimal}
+.hc-need{list-style:disc;padding-left:22px;margin-top:22px;display:grid;gap:10px}
+.hc-help dt{font-weight:600;margin-top:24px}
+.hc-help dd{margin:4px 0 0;color:#4A4A45}
+.contact h2{font-size:clamp(48px,8vw,104px)}
+@media (max-width:620px){.hc-list>li{grid-template-columns:38px minmax(0,1fr)}.hc-list>li::before{font-size:26px}.hc-top{padding-block:36px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+<div class="wrap mono">
+<a href="/">arjun agarwal</a>
+<nav aria-label="Main" data-pill-nav>
+<a href="/#work">work</a>
+<a href="/about">about</a>
+<a href="/#contact">contact</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+<section class="hc-top wrap" aria-labelledby="hc-h">
+<span class="status" style="--c:var(--sage)"><span class="dot" aria-hidden="true"></span>Free public beta · ready to download</span>
+<h1 id="hc-h" class="disp">Rekordbox Auto Hot Cue</h1>
+<p class="lead">It listens to the songs in a Rekordbox playlist, finds sections like the intro, verse, chorus and drop, and sets up to 8 named hot cues on each one.</p>
+<div class="ctas">
+<a class="pill ink" href="/downloads/auto-hot-cue" download="auto-hot-cue.html">Download Auto Hot Cue</a>
+<a class="pill ghost" href="#use">How to use it</a>
+</div>
+<p class="fine">One small file (33 KB), with nothing to install and no account. Your music stays on your computer. The tool gets some songs wrong, so check every cue before it goes into Rekordbox.</p>
+</section>
+
+<section class="hc-sec wrap" aria-labelledby="need-h">
+<h2 id="need-h" class="disp">What you need</h2>
+<ul class="hc-need">
+<li>A computer with Google Chrome. It isn't made for phones.</li>
+<li>Rekordbox 7. That's the version I've imported cues into; menu names can differ in others.</li>
+<li>Songs saved on your computer as MP3, AAC (.m4a), WAV or FLAC. Chrome can't open AIFF or Apple Lossless files, and streaming tracks won't work.</li>
+<li>Songs already analyzed in Rekordbox, with a correct 4/4 beat grid. The cues are placed on that grid.</li>
+</ul>
+</section>
+
+<section class="hc-sec wrap" id="download" aria-labelledby="dl-h">
+<h2 id="dl-h" class="disp">Download it</h2>
+<ol class="hc-list">
+<li><div><h3>Save the file</h3>
+<p>Press <a href="/downloads/auto-hot-cue" download="auto-hot-cue.html">Download Auto Hot Cue</a>. A file called <b>auto-hot-cue.html</b> goes to your Downloads folder.</p></div></li>
+<li><div><h3>Open it in Chrome</h3>
+<p>Find the file in Downloads. Right-click it, choose “Open With”, then Google Chrome. The tool opens as a page in a new tab.</p>
+<p>Keep the file. Open it the same way whenever you want to cue another playlist. It also works offline.</p></div></li>
+</ol>
+</section>
+
+<section class="hc-sec wrap" id="use" aria-labelledby="use-h">
+<h2 id="use-h" class="disp">Use it</h2>
+<ol class="hc-list">
+<li><div><h3>Back up Rekordbox</h3>
+<p>In Rekordbox, choose File, Library, Backup Library. If you don't like the result, you can restore this copy.</p></div></li>
+<li><div><h3>Export your library</h3>
+<p>In Rekordbox, choose File, then “Export Collection in xml format”. Save the file somewhere easy to find, such as your desktop. It's a list of your songs, beat grids and playlists. It doesn't contain the music, and exporting doesn't change your library.</p></div></li>
+<li><div><h3>Give the tool your library file</h3>
+<p>In Auto Hot Cue, under “Choose your Rekordbox library”, pick the file you just exported. It tells you how many songs and playlists it found.</p></div></li>
+<li><div><h3>Choose a playlist and your music folder</h3>
+<p>Pick the playlist you want to cue. A short one is best for your first try. Then choose the folder that holds those songs; folders inside it are included.</p>
+<p>Chrome may ask if you want to “upload” the files. Say yes. Nothing is sent anywhere: this only lets the page read them on your computer.</p>
+<p>Songs that already have hot cues are skipped. If you tick “Also replace hot cues on songs that already have them”, the new cues are meant to take the place of your old ones when you import.</p></div></li>
+<li><div><h3>Find the cues</h3>
+<p>Press “Find the cues” and leave the tab open while it listens to each song. Songs appear below as they finish. You can press Stop and keep the ones already done.</p></div></li>
+<li><div><h3>Check every song</h3>
+<p>Start with any song marked “Give this a listen”. Its section changes were less obvious.</p>
+<ul>
+<li>Press a pad letter, A to H, to play from that cue.</li>
+<li>Press ← or → to move a cue one beat.</li>
+<li>Use the menu beside a cue to rename it, such as Verse, Chorus or Drop.</li>
+<li>Press × to remove a cue.</li>
+<li>Click the picture of the song to play from that spot. If the song has fewer than 8 cues, “Add a cue where it's playing” adds one there.</li>
+<li>If the names don't suit the song, switch its Names menu to “drop, build, breakdown” or “verse, chorus”. This resets that song's cues, so do it before you fix anything by hand.</li>
+<li>Untick a song to leave it out.</li>
+</ul>
+<p>Your changes are lost if you close or reload the tab, so save before you leave.</p></div></li>
+<li><div><h3>Save the cue file</h3>
+<p>Press “Save cue file”. A file named “Auto Hot Cue - ” plus your playlist's name goes to Downloads. Your cues aren't in Rekordbox yet.</p></div></li>
+<li><div><h3>Show the cue file in Rekordbox</h3>
+<ol>
+<li>Open Rekordbox's Preferences.</li>
+<li>Under View, Layout, turn on “rekordbox xml”.</li>
+<li>Under Advanced, Database, find “Imported Library” and choose the cue file you just saved.</li>
+<li>Close Preferences and open “rekordbox xml” in the left sidebar. Find the playlist that starts with “Auto Hot Cue”.</li>
+</ol></div></li>
+<li><div><h3>Import one song, then the rest</h3>
+<ol>
+<li>In that playlist, right-click one song and choose “Import To Collection”.</li>
+<li>If Rekordbox asks to load information in the tag of the library being imported, say yes.</li>
+<li>Find the song in your collection, load it on a deck and try its pads.</li>
+<li>If they're right, select the other songs and import them the same way.</li>
+</ol>
+<p>If you play from a USB drive, export the playlist to it again so the new cues go with it.</p></div></li>
+</ol>
+</section>
+
+<section class="hc-sec wrap" aria-labelledby="help-h">
+<h2 id="help-h" class="disp">If something goes wrong</h2>
+<dl class="hc-help">
+<dt>“Not found in that folder”</dt>
+<dd>The songs are somewhere else, or the files were renamed. Choose a folder higher up, such as your whole Music folder.</dd>
+<dt>“No 4/4 beat grid”</dt>
+<dd>Analyze those songs in Rekordbox, then export your library again.</dd>
+<dt>“Couldn't read” a song</dt>
+<dd>It may be AIFF, Apple Lossless or a protected file, which Chrome can't open. Very short songs are also left out.</dd>
+<dt>Every cue in a song is off by the same amount</dt>
+<dd>Check its beat grid in Rekordbox. Fix the grid, export again and run that song once more.</dd>
+<dt>The cues didn't show up after importing</dt>
+<dd>Check that “Imported Library” points to the newest cue file, and that you used “Import To Collection” on the songs in the “rekordbox xml” playlist.</dd>
+<dt>You want your old cues back</dt>
+<dd>In Rekordbox, choose File, Library, Restore Library and pick the backup from step 1. This also undoes anything else you changed since then.</dd>
+</dl>
+</section>
+
+<section class="contact wrap" id="contact" aria-labelledby="contact-h">
+<h2 id="contact-h" class="disp">Tell me what it got wrong.</h2>
+<p class="sub">Send me the song and where the cue should have gone. It helps me improve the beta.</p>
+<a class="pill ink mail" href="/#contact">Get in touch →</a>
+</section>
+</main>
+
+<footer class="foot mono"><div class="wrap"><span>© 2026 arjun agarwal</span><a href="#main">back to top ↑</a></div></footer>
+<script src="/assets/js/d.js?v=25" defer></script>
+</body>
+</html>
